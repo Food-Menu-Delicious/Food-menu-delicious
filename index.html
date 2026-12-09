@@ -532,21 +532,23 @@
             box-shadow: 0 0 20px rgba(160, 82, 45, 0.15);
         }
 
+        /* UPDATED: Image container uses contain and white background */
         .item-image-wrap {
             width: 100px;
             height: 100px;
             border-radius: 50%;
             overflow: hidden;
             position: relative;
-            background: #fff;
+            background: #ffffff;
             border: 1px solid var(--border);
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 8px;
+            padding: 10px;
         }
 
+        /* UPDATED: Image fits entirely within container */
         .item-image {
             width: 100%;
             height: 100%;
@@ -687,11 +689,12 @@
             border-color: var(--gold);
         }
 
+        /* UPDATED: Modal image container uses contain */
         .modal-image-container {
             width: 100%;
             height: 100%;
             min-height: 400px;
-            background: #fff;
+            background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -940,11 +943,12 @@
             to { opacity: 1; transform: translateX(0); }
         }
 
+        /* UPDATED: Cart item images also use contain */
         .cart-item-img {
             width: 70px; height: 70px;
             object-fit: contain;
             border: 1px solid var(--border);
-            background: #fff;
+            background: #ffffff;
             padding: 4px;
         }
 
