@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -1052,6 +1051,146 @@
             margin-bottom: 1rem;
         }
 
+        /* Story Page Enhancements */
+        .story-hero-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .story-intro {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .story-intro h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .opening-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        .opening-badge svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--gold);
+        }
+
+        .opening-badge .badge-text {
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .signature-dishes {
+            margin: 4rem 0;
+        }
+
+        .signature-dishes h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        .dish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dish-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .dish-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dish-card-content {
+            padding: 1.5rem;
+        }
+
+        .dish-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .dish-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .chef-quote {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.02));
+            border-left: 3px solid var(--gold);
+            padding: 2rem 2.5rem;
+            margin: 3rem 0;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+        }
+
+        .chef-quote p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .chef-quote .chef-name {
+            font-size: 0.85rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-style: normal;
+            font-family: 'Jost', sans-serif;
+        }
+
         @media (max-width: 768px) {
             nav { padding: 1rem 1.5rem; }
             .nav-links {
@@ -1080,6 +1219,9 @@
             .modal-title { font-size: 2rem; }
             .modal-image { height: 220px; }
             .cart-drawer { width: 100%; }
+            .story-intro { padding: 2rem 1.5rem; }
+            .dish-grid { grid-template-columns: 1fr; }
+            .chef-quote { padding: 1.5rem; }
         }
 
         ::-webkit-scrollbar { width: 6px; }
@@ -1161,10 +1303,76 @@
             </div>
         </section>
         <div class="content-page">
-            <img src="https://i.imgur.com/QWdDujc.jpg" alt="Qissa Restaurant Interior" style="width: 100%; max-height: 400px; object-fit: cover; margin-bottom: 3rem; border: 1px solid var(--border); border-radius: 4px;">
-            <p>Founded in 2015, Qissa was born from a desire to share the rich culinary heritage of the Indian subcontinent with the world. Our name, meaning "story" in Urdu, reflects our belief that every dish has a narrative woven into its spices and techniques.</p>
+            <img class="story-hero-image" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" alt="Qissa Restaurant Interior">
+            
+            <div class="opening-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="badge-text">Established March 2015</span>
+            </div>
+
+            <div class="story-intro">
+                <h3>Welcome to Qissa</h3>
+                <p>Founded in March 2015, Qissa was born from a desire to share the rich culinary heritage of the Indian subcontinent with London. Our name, meaning "story" in Urdu, reflects our belief that every dish has a narrative woven into its spices and techniques.</p>
+                <p>What began as a small family dream has grown into one of London's most celebrated Indian restaurants, earning recognition for our authentic approach to regional Indian cuisine and our commitment to sourcing the finest ingredients directly from India.</p>
+            </div>
+
             <p>Our Executive Chef, trained in the royal kitchens of Hyderabad and the street food hubs of Delhi, brings decades of experience to every plate. We source our spices directly from small farms in Kerala and Rajasthan, ensuring authenticity in every bite.</p>
+            
             <p>At Qissa, we don't just serve food; we curate experiences. From the clay tandoor imported from Punjab to the hand-thrown ceramics from Jaipur, every detail is designed to transport you to the heart of India.</p>
+
+            <div class="chef-quote">
+                <p>"Cooking is not just about feeding people; it's about telling stories through flavour, aroma and tradition. Every spice blend I create carries memories of my grandmother's kitchen in Hyderabad."</p>
+                <div class="chef-name">— Chef Arjun Mehta, Executive Chef</div>
+            </div>
+
+            <div class="signature-dishes">
+                <h3>Our Signature Dishes</h3>
+                <p style="text-align: center; margin-bottom: 2rem;">These beloved creations have become synonymous with the Qissa experience</p>
+                
+                <div class="dish-grid">
+                    <div class="dish-card">
+                        <img class="dish-card-image" src="https://i.imgur.com/BpwuUfG.jpg" alt="Butter Chicken">
+                        <div class="dish-card-content">
+                            <h4>Butter Chicken</h4>
+                            <p>Tandoor-roasted chicken in a velvety tomato, butter and cream sauce with fenugreek. Our most requested dish since day one.</p>
+                        </div>
+                    </div>
+
+                    <div class="dish-card">
+                        <img class="dish-card-image" src="https://i.imgur.com/fDAMqeF.jpg" alt="Hyderabadi Lamb Biryani">
+                        <div class="dish-card-content">
+                            <h4>Hyderabadi Lamb Biryani</h4>
+                            <p>Aged basmati rice layered with tender lamb, saffron, fried onions and sealed with dough. A labour of love taking 6 hours to prepare.</p>
+                        </div>
+                    </div>
+
+                    <div class="dish-card">
+                        <img class="dish-card-image" src="https://i.imgur.com/bSomLP1.jpg" alt="Nizami Lamb Shank">
+                        <div class="dish-card-content">
+                            <h4>Nizami Lamb Shank</h4>
+                            <p>Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend. Fit for royalty, now on your table.</p>
+                        </div>
+                    </div>
+
+                    <div class="dish-card">
+                        <img class="dish-card-image" src="https://i.imgur.com/pJCQgN5.jpg" alt="Gulab Jamun">
+                        <div class="dish-card-content">
+                            <h4>Gulab Jamun</h4>
+                            <p>Warm milk dumplings soaked in rose and cardamom syrup, served with pistachio crumble. The perfect sweet finale.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-intro" style="margin-top: 4rem;">
+                <h3>Our Philosophy</h3>
+                <p>We believe in preserving traditional cooking methods while embracing innovation. Our tandoor oven, imported from Punjab, reaches temperatures of 480°C, creating the distinctive char and smoky flavour that defines authentic Indian cuisine.</p>
+                <p>Every morning, our chefs prepare fresh spice blends using whole spices roasted in-house. We never use pre-ground powders or artificial colourings. This commitment to quality and authenticity is what sets Qissa apart.</p>
+                <p>From our humble beginnings in 2015 to becoming a cornerstone of London's dining scene, we remain dedicated to our mission: sharing the incredible diversity and depth of Indian cuisine, one story at a time.</p>
+            </div>
         </div>
     </div>
 
