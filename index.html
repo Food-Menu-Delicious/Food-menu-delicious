@@ -384,7 +384,7 @@
             direction: ltr;
         }
 
-        /* Category Nav (Restored) */
+        /* Category Nav */
         .category-nav {
             position: sticky;
             top: 70px;
@@ -437,7 +437,7 @@
             width: 100%;
         }
 
-        /* Menu Container & Items (Restored) */
+        /* Menu Container & Items */
         .menu-container {
             max-width: 900px;
             margin: 0 auto;
@@ -538,15 +538,19 @@
             border-radius: 50%;
             overflow: hidden;
             position: relative;
-            background: var(--bg-card);
+            background: #fff;
             border: 1px solid var(--border);
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
         }
 
         .item-image {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             transition: transform 0.8s ease;
             display: block;
         }
@@ -683,11 +687,22 @@
             border-color: var(--gold);
         }
 
-        .modal-image {
+        .modal-image-container {
             width: 100%;
             height: 100%;
             min-height: 400px;
-            object-fit: cover;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            max-height: 500px;
+            object-fit: contain;
             display: block;
         }
 
@@ -927,8 +942,10 @@
 
         .cart-item-img {
             width: 70px; height: 70px;
-            object-fit: cover;
+            object-fit: contain;
             border: 1px solid var(--border);
+            background: #fff;
+            padding: 4px;
         }
 
         .cart-item-info h4 {
@@ -1280,7 +1297,7 @@
                 grid-template-columns: 1fr;
                 max-height: 80vh;
             }
-            .modal-image {
+            .modal-image-container {
                 min-height: 250px;
             }
             .modal-body {
@@ -1360,7 +1377,7 @@
             </div>
         </section>
 
-        <!-- Starters Section (Image Left, Text Right) -->
+        <!-- Starters Section -->
         <section class="editorial-section" id="starters">
             <div class="editorial-image">
                 <img src="https://i.imgur.com/7EHiuqD.jpg" alt="Delicious Starters">
@@ -1369,7 +1386,6 @@
                 <span class="editorial-label">To Begin</span>
                 <h2>Starters that awaken the senses</h2>
                 <p>Our starters are a celebration of bold flavours and delicate textures. From smoky kebabs grilled over open flames to vibrant vegetable preparations, each dish is designed to stimulate your appetite and set the tone for the meal ahead.</p>
-                <p>We source our spices directly from small farms in Kerala and Rajasthan, ensuring that every bite carries the authentic essence of India. Whether you prefer the heat of a Chicken 65 or the creamy richness of King Prawn Malai, there is a story in every plate.</p>
                 
                 <ul class="editorial-list">
                     <li>Lamb Seekh Kebab with mint chutney</li>
@@ -1384,7 +1400,7 @@
             </div>
         </section>
 
-        <!-- Tandoor Section (Text Left, Image Right) -->
+        <!-- Tandoor Section -->
         <section class="editorial-section reverse" id="tandoor">
             <div class="editorial-image">
                 <img src="https://i.imgur.com/h8bJfKT.jpg" alt="Tandoor Cooking">
@@ -1393,7 +1409,6 @@
                 <span class="editorial-label">From the Clay Oven</span>
                 <h2>The art of the Tandoor</h2>
                 <p>In the heart of our kitchen stands a traditional clay tandoor, imported directly from Punjab. Reaching temperatures of 480°C, this ancient oven imparts a distinctive smoky flavour and perfect char that cannot be replicated by modern equipment.</p>
-                <p>Here, in the quiet intensity of the heat, meats are transformed. Marinated for 24 hours in yoghurt and aromatic spices, they emerge succulent on the inside and beautifully blistered on the outside. It is a place of fire, tradition, and unparalleled taste.</p>
                 
                 <ul class="editorial-list">
                     <li>24-hour marinated Tandoori Chicken</li>
@@ -1450,12 +1465,9 @@
             <div class="story-intro">
                 <h3>Welcome to Qissa</h3>
                 <p>Founded in March 2015, Qissa was born from a desire to share the rich culinary heritage of the Indian subcontinent with London. Our name, meaning "story" in Urdu, reflects our belief that every dish has a narrative woven into its spices and techniques.</p>
-                <p>What began as a small family dream has grown into one of London's most celebrated Indian restaurants, earning recognition for our authentic approach to regional Indian cuisine and our commitment to sourcing the finest ingredients directly from India.</p>
             </div>
 
             <p>Our Executive Chef, trained in the royal kitchens of Hyderabad and the street food hubs of Delhi, brings decades of experience to every plate. We source our spices directly from small farms in Kerala and Rajasthan, ensuring authenticity in every bite.</p>
-            
-            <p>At Qissa, we don't just serve food; we curate experiences. From the clay tandoor imported from Punjab to the hand-thrown ceramics from Jaipur, every detail is designed to transport you to the heart of India.</p>
 
             <div class="chef-quote">
                 <p>"Cooking is not just about feeding people; it's about telling stories through flavour, aroma and tradition. Every spice blend I create carries memories of my grandmother's kitchen in Hyderabad."</p>
@@ -1464,48 +1476,36 @@
 
             <div class="signature-dishes">
                 <h3>Our Signature Dishes</h3>
-                <p style="text-align: center; margin-bottom: 2rem;">These beloved creations have become synonymous with the Qissa experience</p>
-                
                 <div class="dish-grid">
                     <div class="dish-card">
                         <img class="dish-card-image" src="https://i.imgur.com/BpwuUfG.jpg" alt="Butter Chicken">
                         <div class="dish-card-content">
                             <h4>Butter Chicken</h4>
-                            <p>Tandoor-roasted chicken in a velvety tomato, butter and cream sauce with fenugreek. Our most requested dish since day one.</p>
+                            <p>Tandoor-roasted chicken in a velvety tomato, butter and cream sauce with fenugreek.</p>
                         </div>
                     </div>
-
                     <div class="dish-card">
                         <img class="dish-card-image" src="https://i.imgur.com/fDAMqeF.jpg" alt="Hyderabadi Lamb Biryani">
                         <div class="dish-card-content">
                             <h4>Hyderabadi Lamb Biryani</h4>
-                            <p>Aged basmati rice layered with tender lamb, saffron, fried onions and sealed with dough. A labour of love taking 6 hours to prepare.</p>
+                            <p>Aged basmati rice layered with tender lamb, saffron, fried onions and sealed with dough.</p>
                         </div>
                     </div>
-
                     <div class="dish-card">
                         <img class="dish-card-image" src="https://i.imgur.com/bSomLP1.jpg" alt="Nizami Lamb Shank">
                         <div class="dish-card-content">
                             <h4>Nizami Lamb Shank</h4>
-                            <p>Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend. Fit for royalty, now on your table.</p>
+                            <p>Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend.</p>
                         </div>
                     </div>
-
                     <div class="dish-card">
                         <img class="dish-card-image" src="https://i.imgur.com/pJCQgN5.jpg" alt="Gulab Jamun">
                         <div class="dish-card-content">
                             <h4>Gulab Jamun</h4>
-                            <p>Warm milk dumplings soaked in rose and cardamom syrup, served with pistachio crumble. The perfect sweet finale.</p>
+                            <p>Warm milk dumplings soaked in rose and cardamom syrup, served with pistachio crumble.</p>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="story-intro" style="margin-top: 4rem;">
-                <h3>Our Philosophy</h3>
-                <p>We believe in preserving traditional cooking methods while embracing innovation. Our tandoor oven, imported from Punjab, reaches temperatures of 480°C, creating the distinctive char and smoky flavour that defines authentic Indian cuisine.</p>
-                <p>Every morning, our chefs prepare fresh spice blends using whole spices roasted in-house. We never use pre-ground powders or artificial colourings. This commitment to quality and authenticity is what sets Qissa apart.</p>
-                <p>From our humble beginnings in 2015 to becoming a cornerstone of London's dining scene, we remain dedicated to our mission: sharing the incredible diversity and depth of Indian cuisine, one story at a time.</p>
             </div>
         </div>
     </div>
@@ -1564,17 +1564,17 @@
             <div class="event-card">
                 <div class="event-date">Every Friday · 7pm - 10pm</div>
                 <h3 class="event-title">Sufi Night Live</h3>
-                <p>Experience the soulful melodies of live Qawwali music while enjoying our special tasting menu. A spiritual journey through sound and taste.</p>
+                <p>Experience the soulful melodies of live Qawwali music while enjoying our special tasting menu.</p>
             </div>
             <div class="event-card">
                 <div class="event-date">First Sunday of Month · 12pm - 4pm</div>
                 <h3 class="event-title">Spice Masterclass</h3>
-                <p>Join our Head Chef for an interactive workshop on blending authentic Indian spice mixes. Take home your own custom blend and recipe book.</p>
+                <p>Join our Head Chef for an interactive workshop on blending authentic Indian spice mixes.</p>
             </div>
             <div class="event-card">
                 <div class="event-date">Available Daily</div>
                 <h3 class="event-title">Private Dining Room</h3>
-                <p>Our exclusive "Maharaja Room" seats up to 14 guests. Perfect for birthdays, anniversaries, or corporate dinners. Custom menus available upon request.</p>
+                <p>Our exclusive "Maharaja Room" seats up to 14 guests. Perfect for birthdays or corporate dinners.</p>
             </div>
         </div>
     </div>
@@ -1620,7 +1620,9 @@
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal" id="modal">
             <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="modal-image-container">
+                <img class="modal-image" id="modalImage" src="" alt="">
+            </div>
             <div class="modal-body">
                 <div class="modal-category" id="modalCategory"></div>
                 <h3 class="modal-title" id="modalTitle"></h3>
@@ -1711,77 +1713,77 @@
                 title: 'Starters',
                 subtitle: 'To Begin',
                 items: [
-                    { name: 'Lamb Seekh Kebab', price: 12, desc: 'Minced lamb seasoned with aromatic spices, grilled on skewers in our tandoor, served with mint chutney', tags: ['gf'], image: 'https://i.imgur.com/7EHiuqD.jpg', fullDesc: 'Our lamb seekh kebab is crafted from premium minced lamb, hand-blended with ginger, garlic, green chillies and a secret spice mix. Each skewer is shaped by hand and grilled to perfection in our clay tandoor, resulting in a smoky, succulent kebab served with our house-made mint chutney and crispy onion rings.' },
-                    { name: 'Paneer Tikka', price: 10, desc: 'Cottage cheese marinated in yoghurt and spices, charred in the tandoor with peppers and onions', tags: ['veg', 'gf'], image: 'https://i.imgur.com/NU8GoeG.jpg', fullDesc: 'Cubes of fresh cottage cheese are marinated overnight in a vibrant blend of yoghurt, Kashmiri chilli, kasuri methi and aromatic spices. Skewered with bell peppers and onions, then charred in our tandoor until beautifully blistered. A vegetarian favourite with incredible depth of flavour.' },
-                    { name: 'Chicken 65', price: 11, desc: 'Crispy fried chicken tossed with curry leaves, green chillies and a tangy South Indian spice blend', tags: ['spicy'], image: 'https://i.imgur.com/sGR1MFs.jpg', fullDesc: 'A South Indian classic reimagined. Tender chicken pieces are marinated in a spicy yoghurt blend, deep-fried to golden perfection, then tossed in a fiery tempering of curry leaves, dried red chillies and a tangy special masala. Bold, crunchy and utterly addictive.' },
-                    { name: 'Beef Dhokla', price: 13, desc: 'Slow-cooked shredded beef tempered with mustard seeds, curry leaves and coconut', tags: ['chef'], image: 'https://i.imgur.com/TEUypom.jpg', fullDesc: 'A unique fusion creation. Slow-braised beef is shredded and tempered with black mustard seeds, fresh curry leaves, grated coconut and a whisper of tamarind. The result is a deeply savoury starter with layers of texture and complex spice.' },
-                    { name: 'King Prawn Malai', price: 15, desc: 'Tiger prawns marinated in cream, cashew paste and mild spices, delicately grilled', tags: ['gf'], image: 'https://i.imgur.com/Bi8w7lS.jpg', fullDesc: 'Jumbo tiger prawns are marinated in a luxurious blend of fresh cream, ground cashews, cardamom and white pepper. Gently grilled in the tandoor until just cooked through, these prawns are silky, delicate and richly flavoured. Finished with a squeeze of lime.' },
-                    { name: 'Bhuna Masala Mushrooms', price: 9, desc: 'Wild mushrooms sautéed with roasted cumin, coriander and a hint of kasuri methi', tags: ['veg', 'gf'], image: 'https://i.imgur.com/A2LWmD1.jpg', fullDesc: 'A selection of wild mushrooms — shiitake, oyster and chestnut — are bhuna-style cooked with freshly roasted cumin and coriander, tomatoes, ginger and a touch of dried fenugreek. Earthy, aromatic and deeply satisfying.' }
+                    { name: 'Lamb Seekh Kebab', price: 12, desc: 'Minced lamb seasoned with aromatic spices, grilled on skewers in our tandoor, served with mint chutney', tags: ['gf'], image: 'https://i.imgur.com/7EHiuqD.jpg', fullDesc: 'Our lamb seekh kebab is crafted from premium minced lamb, hand-blended with ginger, garlic, green chillies and a secret spice mix. Each skewer is shaped by hand and grilled to perfection in our clay tandoor.' },
+                    { name: 'Paneer Tikka', price: 10, desc: 'Cottage cheese marinated in yoghurt and spices, charred in the tandoor with peppers and onions', tags: ['veg', 'gf'], image: 'https://i.imgur.com/NU8GoeG.jpg', fullDesc: 'Cubes of fresh cottage cheese are marinated overnight in a vibrant blend of yoghurt, Kashmiri chilli, kasuri methi and aromatic spices. Skewered with bell peppers and onions, then charred in our tandoor.' },
+                    { name: 'Chicken 65', price: 11, desc: 'Crispy fried chicken tossed with curry leaves, green chillies and a tangy South Indian spice blend', tags: ['spicy'], image: 'https://i.imgur.com/sGR1MFs.jpg', fullDesc: 'A South Indian classic reimagined. Tender chicken pieces are marinated in a spicy yoghurt blend, deep-fried to golden perfection, then tossed in a fiery tempering of curry leaves.' },
+                    { name: 'Beef Dhokla', price: 13, desc: 'Slow-cooked shredded beef tempered with mustard seeds, curry leaves and coconut', tags: ['chef'], image: 'https://i.imgur.com/TEUypom.jpg', fullDesc: 'A unique fusion creation. Slow-braised beef is shredded and tempered with black mustard seeds, fresh curry leaves, grated coconut and a whisper of tamarind.' },
+                    { name: 'King Prawn Malai', price: 15, desc: 'Tiger prawns marinated in cream, cashew paste and mild spices, delicately grilled', tags: ['gf'], image: 'https://i.imgur.com/Bi8w7lS.jpg', fullDesc: 'Jumbo tiger prawns are marinated in a luxurious blend of fresh cream, ground cashews, cardamom and white pepper. Gently grilled in the tandoor until just cooked through.' },
+                    { name: 'Bhuna Masala Mushrooms', price: 9, desc: 'Wild mushrooms sautéed with roasted cumin, coriander and a hint of kasuri methi', tags: ['veg', 'gf'], image: 'https://i.imgur.com/A2LWmD1.jpg', fullDesc: 'A selection of wild mushrooms — shiitake, oyster and chestnut — are bhuna-style cooked with freshly roasted cumin and coriander, tomatoes, ginger and a touch of dried fenugreek.' }
                 ]
             },
             tandoor: {
                 title: 'Tandoor',
                 subtitle: 'From the Clay Oven',
                 items: [
-                    { name: 'Tandoori Chicken', price: 16, desc: 'Half chicken marinated for 24 hours in yoghurt, Kashmiri chilli and aromatic spices', tags: ['gf'], image: 'https://i.imgur.com/h8bJfKT.jpg', fullDesc: 'Our signature tandoori chicken begins with a whole half-chicken, scored and marinated for a full 24 hours in thick yoghurt, Kashmiri red chilli, ginger-garlic paste and our house garam masala. Hung in the tandoor until the skin crisps and the meat stays impossibly juicy.' },
-                    { name: 'Lamb Chops', price: 22, desc: 'Premium lamb cutlets marinated in raw papaya and spice, cooked over charcoal', tags: ['chef', 'gf'], image: 'https://i.imgur.com/VSP5RNx.jpg', fullDesc: 'The finest lamb cutlets, tenderised with raw papaya and marinated in a robust blend of spices including black cardamom, clove and mustard oil. Cooked over charcoal in our tandoor, they emerge with a beautiful char and a pink, juicy centre. A true carnivore\'s delight.' },
-                    { name: 'Whole Sea Bream', price: 24, desc: 'Whole fish stuffed with ajwain and mustard, grilled in the tandoor with a squeeze of lime', tags: ['gf'], image: 'https://i.imgur.com/R8uDXqe.jpg', fullDesc: 'A whole sea bream, scored and stuffed with a fragrant mix of ajwain (carom seeds), mustard paste, turmeric and green mango. Grilled whole in the tandoor until the skin crisps and the flesh stays moist. Served with lime, onion salad and fresh coriander.' },
-                    { name: 'Mixed Grill', price: 26, desc: 'A selection of tandoor-cooked lamb seekh, chicken tikka, prawn and paneer tikka', tags: ['gf'], image: 'https://i.imgur.com/KJmSRkI.jpg', fullDesc: 'The ultimate tandoor experience. A generous platter featuring our lamb seekh kebab, chicken tikka, king prawn malai and paneer tikka — four signature preparations, each cooked to order in the clay oven. Served with mint chutney, pickled onions and lime.' }
+                    { name: 'Tandoori Chicken', price: 16, desc: 'Half chicken marinated for 24 hours in yoghurt, Kashmiri chilli and aromatic spices', tags: ['gf'], image: 'https://i.imgur.com/h8bJfKT.jpg', fullDesc: 'Our signature tandoori chicken begins with a whole half-chicken, scored and marinated for a full 24 hours in thick yoghurt, Kashmiri red chilli, ginger-garlic paste and our house garam masala.' },
+                    { name: 'Lamb Chops', price: 22, desc: 'Premium lamb cutlets marinated in raw papaya and spice, cooked over charcoal', tags: ['chef', 'gf'], image: 'https://i.imgur.com/VSP5RNx.jpg', fullDesc: 'The finest lamb cutlets, tenderised with raw papaya and marinated in a robust blend of spices including black cardamom, clove and mustard oil. Cooked over charcoal in our tandoor.' },
+                    { name: 'Whole Sea Bream', price: 24, desc: 'Whole fish stuffed with ajwain and mustard, grilled in the tandoor with a squeeze of lime', tags: ['gf'], image: 'https://i.imgur.com/R8uDXqe.jpg', fullDesc: 'A whole sea bream, scored and stuffed with a fragrant mix of ajwain (carom seeds), mustard paste, turmeric and green mango. Grilled whole in the tandoor.' },
+                    { name: 'Mixed Grill', price: 26, desc: 'A selection of tandoor-cooked lamb seekh, chicken tikka, prawn and paneer tikka', tags: ['gf'], image: 'https://i.imgur.com/KJmSRkI.jpg', fullDesc: 'The ultimate tandoor experience. A generous platter featuring our lamb seekh kebab, chicken tikka, king prawn malai and paneer tikka.' }
                 ]
             },
             mains: {
                 title: 'Mains',
                 subtitle: 'The Heart of the Meal',
                 items: [
-                    { name: 'Butter Chicken', price: 17, desc: 'Tandoor-roasted chicken in a velvety tomato, butter and cream sauce with fenugreek', tags: ['gf'], image: 'https://i.imgur.com/BpwuUfG.jpg', fullDesc: 'Perhaps the most beloved of all Indian dishes. Our butter chicken features tandoor-roasted chicken pieces simmered in a silky, rich sauce of tomatoes, butter, cream and kasuri methi (dried fenugreek). Subtly sweet, deeply savoury, and utterly comforting.' },
-                    { name: 'Lamb Rogan Josh', price: 19, desc: 'Tender lamb shoulder slow-braised in Kashmiri chillies, fennel and a blend of whole spices', tags: ['spicy', 'gf'], image: 'https://i.imgur.com/K3417D3.jpg', fullDesc: 'A Kashmiri masterpiece. Tender lamb shoulder is slow-braised for hours in a fragrant gravy of Kashmiri chillies, fennel, ginger and a secret blend of whole spices. The result is a deep red, aromatic curry with meat that falls apart at the touch of a spoon.' },
-                    { name: 'Chicken Karahi', price: 17, desc: 'Chicken wok-tossed with fresh tomatoes, green chillies, ginger and coriander in a thick masala', tags: ['spicy'], image: 'https://i.imgur.com/bvmI3MZ.jpg', fullDesc: 'Cooked in a traditional karahi (wok) over high flame, chicken pieces are tossed with freshly chopped tomatoes, fiery green chillies, julienned ginger and generous handfuls of coriander. Bold, fresh and unapologetically spicy — a Punjabi classic.' },
-                    { name: 'Prawn Bhuna', price: 21, desc: 'King prawns cooked in a rich, reduced onion and tomato masala with caramelised spices', tags: ['gf'], image: 'https://i.imgur.com/UGJRvJC.jpg', fullDesc: 'King prawns are bhuna-style cooked — meaning the spices are slowly fried until caramelised and the onions melt into a thick, intense masala. The prawns absorb every layer of flavour while remaining plump and succulent. Rich, deep and unforgettable.' },
-                    { name: 'Daal Makhani', price: 14, desc: 'Black lentils simmered overnight with butter, cream and a touch of smoke from the tandoor', tags: ['veg', 'chef'], image: 'https://i.imgur.com/5jKNYUA.jpg', fullDesc: 'Our daal makhani is a labour of love. Whole black lentils and kidney beans are simmered overnight with generous amounts of butter and cream, then finished with a dhungar smoke — a piece of charcoal lit and placed in the pot to infuse an authentic tandoor aroma. Rich, velvety and deeply comforting.' },
-                    { name: 'Goan Fish Curry', price: 20, desc: 'Line-caught cod in a coconut and kokum curry with roasted coriander and red chilli', tags: ['gf'], image: 'https://i.imgur.com/AJJG1WG.jpg', fullDesc: 'A taste of the Goan coast. Line-caught cod is gently poached in a vibrant coconut milk curry, soured with kokum (a dried fruit) and spiced with roasted coriander, cumin and Byadgi red chilli. Tangy, creamy and fragrant — best enjoyed with steamed rice.' },
-                    { name: 'Nizami Lamb Shank', price: 24, desc: 'Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend', tags: ['chef', 'gf'], image: 'https://i.imgur.com/bSomLP1.jpg', fullDesc: 'A dish fit for royalty. A whole lamb shank is braised for eight hours in a fragrant gravy of saffron, brown onions, dried fruits (apricots, raisins) and a Nizami spice blend of mace, nutmeg and rose petals. The meat falls from the bone, the sauce is opulent.' },
-                    { name: 'Palak Paneer', price: 14, desc: 'Fresh spinach purée with cottage cheese, tempered with garlic, cumin and a whisper of cream', tags: ['veg', 'gf'], image: 'https://i.imgur.com/joanRdo.jpg', fullDesc: 'Vibrant green spinach is blanched, puréed and simmered with cubes of fresh paneer, garlic, green chilli and a tempering of cumin seeds in ghee. Finished with a whisper of cream. Simple, wholesome and deeply nourishing.' }
+                    { name: 'Butter Chicken', price: 17, desc: 'Tandoor-roasted chicken in a velvety tomato, butter and cream sauce with fenugreek', tags: ['gf'], image: 'https://i.imgur.com/BpwuUfG.jpg', fullDesc: 'Perhaps the most beloved of all Indian dishes. Our butter chicken features tandoor-roasted chicken pieces simmered in a silky, rich sauce of tomatoes, butter, cream and kasuri methi.' },
+                    { name: 'Lamb Rogan Josh', price: 19, desc: 'Tender lamb shoulder slow-braised in Kashmiri chillies, fennel and a blend of whole spices', tags: ['spicy', 'gf'], image: 'https://i.imgur.com/K3417D3.jpg', fullDesc: 'A Kashmiri masterpiece. Tender lamb shoulder is slow-braised for hours in a fragrant gravy of Kashmiri chillies, fennel, ginger and a secret blend of whole spices.' },
+                    { name: 'Chicken Karahi', price: 17, desc: 'Chicken wok-tossed with fresh tomatoes, green chillies, ginger and coriander in a thick masala', tags: ['spicy'], image: 'https://i.imgur.com/bvmI3MZ.jpg', fullDesc: 'Cooked in a traditional karahi (wok) over high flame, chicken pieces are tossed with freshly chopped tomatoes, fiery green chillies, julienned ginger and generous handfuls of coriander.' },
+                    { name: 'Prawn Bhuna', price: 21, desc: 'King prawns cooked in a rich, reduced onion and tomato masala with caramelised spices', tags: ['gf'], image: 'https://i.imgur.com/UGJRvJC.jpg', fullDesc: 'King prawns are bhuna-style cooked — meaning the spices are slowly fried until caramelised and the onions melt into a thick, intense masala.' },
+                    { name: 'Daal Makhani', price: 14, desc: 'Black lentils simmered overnight with butter, cream and a touch of smoke from the tandoor', tags: ['veg', 'chef'], image: 'https://i.imgur.com/5jKNYUA.jpg', fullDesc: 'Our daal makhani is a labour of love. Whole black lentils and kidney beans are simmered overnight with generous amounts of butter and cream, then finished with a dhungar smoke.' },
+                    { name: 'Goan Fish Curry', price: 20, desc: 'Line-caught cod in a coconut and kokum curry with roasted coriander and red chilli', tags: ['gf'], image: 'https://i.imgur.com/AJJG1WG.jpg', fullDesc: 'A taste of the Goan coast. Line-caught cod is gently poached in a vibrant coconut milk curry, soured with kokum and spiced with roasted coriander, cumin and Byadgi red chilli.' },
+                    { name: 'Nizami Lamb Shank', price: 24, desc: 'Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend', tags: ['chef', 'gf'], image: 'https://i.imgur.com/bSomLP1.jpg', fullDesc: 'A dish fit for royalty. A whole lamb shank is braised for eight hours in a fragrant gravy of saffron, brown onions, dried fruits and a Nizami spice blend of mace, nutmeg and rose petals.' },
+                    { name: 'Palak Paneer', price: 14, desc: 'Fresh spinach purée with cottage cheese, tempered with garlic, cumin and a whisper of cream', tags: ['veg', 'gf'], image: 'https://i.imgur.com/joanRdo.jpg', fullDesc: 'Vibrant green spinach is blanched, puréed and simmered with cubes of fresh paneer, garlic, green chilli and a tempering of cumin seeds in ghee.' }
                 ]
             },
             biryani: {
                 title: 'Biryani',
                 subtitle: 'Layered & Sealed',
                 items: [
-                    { name: 'Hyderabadi Lamb Biryani', price: 19, desc: 'Aged basmati rice layered with tender lamb, saffron, fried onions and sealed with dough', tags: ['chef'], image: 'https://i.imgur.com/fDAMqeF.jpg', fullDesc: 'The king of biryanis. Aged long-grain basmati rice is par-boiled with whole spices, then layered with marinated lamb, saffron-infused milk, crispy fried onions and fresh mint. Sealed with dough and cooked on dum (slow-cooked) until every grain is fragrant and every piece of lamb is meltingly tender.' },
-                    { name: 'Chicken Dum Biryani', price: 17, desc: 'Fragrant rice slow-cooked with marinated chicken, mint, and whole spices in the traditional dum style', tags: [], image: 'https://i.imgur.com/nzaVYh5.jpg', fullDesc: 'Chicken marinated in yoghurt and spices is layered with fragrant basmati rice, fresh mint, coriander and saffron. Sealed and cooked slowly, allowing the flavours to meld into a harmonious, aromatic masterpiece. Served with raita and mirchi ka salan.' },
-                    { name: 'Prawn Biryani', price: 21, desc: 'Tiger prawns with basmati rice, coconut milk, curry leaves and a Malabar spice blend', tags: [], image: 'https://i.imgur.com/UeGLVnb.jpg', fullDesc: 'A coastal-inspired biryani. Tiger prawns are cooked with basmati rice in a fragrant Malabar-style masala with coconut milk, curry leaves, black pepper and tamarind. Lighter than meat biryanis but packed with bold, coastal flavours.' },
-                    { name: 'Vegetable Biryani', price: 14, desc: 'Seasonal vegetables with saffron rice, cashews, raisins and aromatic whole spices', tags: ['veg'], image: 'https://i.imgur.com/EHsElJl.jpg', fullDesc: 'A celebration of seasonal vegetables — carrot, bean, pea, cauliflower and potato — layered with saffron-infused basmati rice, toasted cashews, plump raisins and whole spices. Fragrant, colourful and deeply satisfying.' }
+                    { name: 'Hyderabadi Lamb Biryani', price: 19, desc: 'Aged basmati rice layered with tender lamb, saffron, fried onions and sealed with dough', tags: ['chef'], image: 'https://i.imgur.com/fDAMqeF.jpg', fullDesc: 'The king of biryanis. Aged long-grain basmati rice is par-boiled with whole spices, then layered with marinated lamb, saffron-infused milk, crispy fried onions and fresh mint.' },
+                    { name: 'Chicken Dum Biryani', price: 17, desc: 'Fragrant rice slow-cooked with marinated chicken, mint, and whole spices in the traditional dum style', tags: [], image: 'https://i.imgur.com/nzaVYh5.jpg', fullDesc: 'Chicken marinated in yoghurt and spices is layered with fragrant basmati rice, fresh mint, coriander and saffron. Sealed and cooked slowly.' },
+                    { name: 'Prawn Biryani', price: 21, desc: 'Tiger prawns with basmati rice, coconut milk, curry leaves and a Malabar spice blend', tags: [], image: 'https://i.imgur.com/UeGLVnb.jpg', fullDesc: 'A coastal-inspired biryani. Tiger prawns are cooked with basmati rice in a fragrant Malabar-style masala with coconut milk, curry leaves, black pepper and tamarind.' },
+                    { name: 'Vegetable Biryani', price: 14, desc: 'Seasonal vegetables with saffron rice, cashews, raisins and aromatic whole spices', tags: ['veg'], image: 'https://i.imgur.com/EHsElJl.jpg', fullDesc: 'A celebration of seasonal vegetables — carrot, bean, pea, cauliflower and potato — layered with saffron-infused basmati rice, toasted cashews, plump raisins and whole spices.' }
                 ]
             },
             breads: {
                 title: 'Breads',
                 subtitle: 'Fresh from the Tandoor',
                 items: [
-                    { name: 'Plain Naan', price: 3.5, desc: 'Soft leavened bread baked against the walls of our clay oven', tags: ['veg'], image: 'https://i.imgur.com/jPngyRe.jpg', fullDesc: 'Our classic naan is made from a soft, yeasted dough, stretched by hand and slapped against the searing walls of our tandoor. It puffs and blisters in seconds, emerging golden, soft and irresistible. Brushed with ghee on request.' },
-                    { name: 'Garlic & Coriander Naan', price: 4.5, desc: 'Naan topped with fresh garlic, coriander and brushed with ghee', tags: ['veg'], image: 'https://i.imgur.com/HIA9BVE.jpg', fullDesc: 'Our signature naan, topped with finely chopped garlic and fresh coriander before baking, then lavishly brushed with melted ghee. Aromatic, indulgent and the perfect partner to any curry.' },
-                    { name: 'Peshwari Naan', price: 5, desc: 'Sweet naan filled with coconut, sultanas and almonds', tags: ['veg'], image: 'https://i.imgur.com/tVeBKAA.jpg', fullDesc: 'A sweet contrast to spicy curries. This naan is stuffed with a mixture of desiccated coconut, sultanas, chopped almonds and a touch of sugar. Baked until golden and slightly crisp on the outside, soft and fruity within.' },
-                    { name: 'Keema Naan', price: 5.5, desc: 'Crispy naan stuffed with spiced minced lamb and fresh herbs', tags: [], image: 'https://i.imgur.com/TKBeRp4.jpg', fullDesc: 'A hearty, indulgent bread. Soft naan dough is stuffed with spiced minced lamb, ginger, green chilli and fresh coriander, then baked until the outside is crisp and the filling is juicy and flavourful.' },
-                    { name: 'Cheese Chilli Naan', price: 5.5, desc: 'Naan filled with melted cheese and green chillies', tags: ['veg'], image: 'https://i.imgur.com/ObzVtxL.jpg', fullDesc: 'Our most popular naan variation. Stuffed with melted mozzarella and chopped green chillies, then baked until the cheese is molten and the bread is golden. A perfect balance of creamy and spicy.' }
+                    { name: 'Plain Naan', price: 3.5, desc: 'Soft leavened bread baked against the walls of our clay oven', tags: ['veg'], image: 'https://i.imgur.com/jPngyRe.jpg', fullDesc: 'Our classic naan is made from a soft, yeasted dough, stretched by hand and slapped against the searing walls of our tandoor.' },
+                    { name: 'Garlic & Coriander Naan', price: 4.5, desc: 'Naan topped with fresh garlic, coriander and brushed with ghee', tags: ['veg'], image: 'https://i.imgur.com/HIA9BVE.jpg', fullDesc: 'Our signature naan, topped with finely chopped garlic and fresh coriander before baking, then lavishly brushed with melted ghee.' },
+                    { name: 'Peshwari Naan', price: 5, desc: 'Sweet naan filled with coconut, sultanas and almonds', tags: ['veg'], image: 'https://i.imgur.com/tVeBKAA.jpg', fullDesc: 'A sweet contrast to spicy curries. This naan is stuffed with a mixture of desiccated coconut, sultanas, chopped almonds and a touch of sugar.' },
+                    { name: 'Keema Naan', price: 5.5, desc: 'Crispy naan stuffed with spiced minced lamb and fresh herbs', tags: [], image: 'https://i.imgur.com/TKBeRp4.jpg', fullDesc: 'A hearty, indulgent bread. Soft naan dough is stuffed with spiced minced lamb, ginger, green chilli and fresh coriander.' },
+                    { name: 'Cheese Chilli Naan', price: 5.5, desc: 'Naan filled with melted cheese and green chillies', tags: ['veg'], image: 'https://i.imgur.com/ObzVtxL.jpg', fullDesc: 'Our most popular naan variation. Stuffed with melted mozzarella and chopped green chillies, then baked until the cheese is molten.' }
                 ]
             },
             sides: {
                 title: 'Sides',
                 subtitle: 'Accompaniments',
                 items: [
-                    { name: 'Pilau Rice', price: 4, desc: 'Basmati rice cooked with whole spices and saffron', tags: ['veg', 'gf'], image: 'https://i.imgur.com/0Aaoytl.jpg', fullDesc: 'Long-grain basmati rice, gently cooked with whole spices — cardamom, cinnamon, clove, bay — and infused with saffron strands. Fragrant, golden and the perfect canvas for any curry.' },
-                    { name: 'Tarka Daal', price: 5, desc: 'Yellow lentils tempered with cumin, garlic and dried red chilli', tags: ['veg', 'gf'], image: 'https://i.imgur.com/CIHfaUi.jpg', fullDesc: 'Yellow lentils cooked until soft, then tempered (tarka) in ghee with cumin seeds, garlic, dried red chilli and a pinch of asafoetida. Simple, comforting and deeply flavourful.' },
-                    { name: 'Bombay Potatoes', price: 5, desc: 'Crispy potatoes tossed with mustard seeds, turmeric and fresh coriander', tags: ['veg', 'gf'], image: 'https://i.imgur.com/dIFv5iR.jpg', fullDesc: 'Par-boiled potatoes are pan-fried until crisp, then tossed with black mustard seeds, turmeric, cumin, green chilli and finished with fresh coriander. Golden, crunchy and spiced to perfection.' },
-                    { name: 'Raita', price: 3, desc: 'Cool yoghurt with cucumber, mint and a pinch of roasted cumin', tags: ['veg', 'gf'], image: 'https://i.imgur.com/BUR9e6b.jpg', fullDesc: 'Thick, creamy yoghurt whisked with grated cucumber, chopped mint, a pinch of roasted cumin and black salt. Cool, refreshing and the perfect counterpoint to spicy dishes.' }
+                    { name: 'Pilau Rice', price: 4, desc: 'Basmati rice cooked with whole spices and saffron', tags: ['veg', 'gf'], image: 'https://i.imgur.com/0Aaoytl.jpg', fullDesc: 'Long-grain basmati rice, gently cooked with whole spices — cardamom, cinnamon, clove, bay — and infused with saffron strands.' },
+                    { name: 'Tarka Daal', price: 5, desc: 'Yellow lentils tempered with cumin, garlic and dried red chilli', tags: ['veg', 'gf'], image: 'https://i.imgur.com/CIHfaUi.jpg', fullDesc: 'Yellow lentils cooked until soft, then tempered (tarka) in ghee with cumin seeds, garlic, dried red chilli and a pinch of asafoetida.' },
+                    { name: 'Bombay Potatoes', price: 5, desc: 'Crispy potatoes tossed with mustard seeds, turmeric and fresh coriander', tags: ['veg', 'gf'], image: 'https://i.imgur.com/dIFv5iR.jpg', fullDesc: 'Par-boiled potatoes are pan-fried until crisp, then tossed with black mustard seeds, turmeric, cumin, green chilli and finished with fresh coriander.' },
+                    { name: 'Raita', price: 3, desc: 'Cool yoghurt with cucumber, mint and a pinch of roasted cumin', tags: ['veg', 'gf'], image: 'https://i.imgur.com/BUR9e6b.jpg', fullDesc: 'Thick, creamy yoghurt whisked with grated cucumber, chopped mint, a pinch of roasted cumin and black salt.' }
                 ]
             },
             desserts: {
                 title: 'Desserts',
                 subtitle: 'A Sweet Finale',
                 items: [
-                    { name: 'Gulab Jamun', price: 8, desc: 'Warm milk dumplings soaked in rose and cardamom syrup, served with pistachio crumble', tags: ['veg'], image: 'https://i.imgur.com/pJCQgN5.jpg', fullDesc: 'Soft, pillowy dumplings made from khoya (reduced milk) and flour, deep-fried until golden, then soaked in a warm syrup perfumed with rose water and cardamom. Served warm with a scattering of pistachio crumble. Pure indulgence.' },
-                    { name: 'Saffron Kulfi', price: 8, desc: 'Traditional Indian ice cream infused with saffron, pistachios and rose petals', tags: ['veg', 'gf'], image: 'https://i.imgur.com/X18EtSe.jpg', fullDesc: 'Denser and richer than Western ice cream, our kulfi is made by slowly reducing milk with saffron strands, sugar and cardamom until thick and caramelised. Frozen in traditional moulds and served with crushed pistachios and dried rose petals.' },
-                    { name: 'Chocolate Fondant', price: 10, desc: 'Rich dark chocolate cake with a molten centre, served with chai-spiced ice cream', tags: ['chef'], image: 'https://i.imgur.com/HeOFCsX.jpg', fullDesc: 'A fusion dessert. A warm, rich dark chocolate fondant with a molten centre, served alongside chai-spiced ice cream — infused with cardamom, cinnamon, ginger and black pepper. A perfect marriage of East and West.' },
-                    { name: 'Mango Phirni', price: 8, desc: 'Creamy ground rice pudding with Alphonso mango, cardamom and toasted almonds', tags: ['veg', 'gf'], image: 'https://i.imgur.com/JvfkRY3.jpg', fullDesc: 'A traditional North Indian dessert. Ground rice is slowly cooked with milk, sugar and cardamom until thick and creamy, then chilled and topped with a layer of sweet Alphonso mango purée, toasted almonds and a sprinkle of saffron.' }
+                    { name: 'Gulab Jamun', price: 8, desc: 'Warm milk dumplings soaked in rose and cardamom syrup, served with pistachio crumble', tags: ['veg'], image: 'https://i.imgur.com/pJCQgN5.jpg', fullDesc: 'Soft, pillowy dumplings made from khoya (reduced milk) and flour, deep-fried until golden, then soaked in a warm syrup perfumed with rose water and cardamom.' },
+                    { name: 'Saffron Kulfi', price: 8, desc: 'Traditional Indian ice cream infused with saffron, pistachios and rose petals', tags: ['veg', 'gf'], image: 'https://i.imgur.com/X18EtSe.jpg', fullDesc: 'Denser and richer than Western ice cream, our kulfi is made by slowly reducing milk with saffron strands, sugar and cardamom until thick and caramelised.' },
+                    { name: 'Chocolate Fondant', price: 10, desc: 'Rich dark chocolate cake with a molten centre, served with chai-spiced ice cream', tags: ['chef'], image: 'https://i.imgur.com/HeOFCsX.jpg', fullDesc: 'A fusion dessert. A warm, rich dark chocolate fondant with a molten centre, served alongside chai-spiced ice cream.' },
+                    { name: 'Mango Phirni', price: 8, desc: 'Creamy ground rice pudding with Alphonso mango, cardamom and toasted almonds', tags: ['veg', 'gf'], image: 'https://i.imgur.com/JvfkRY3.jpg', fullDesc: 'A traditional North Indian dessert. Ground rice is slowly cooked with milk, sugar and cardamom until thick and creamy, then chilled and topped with Alphonso mango purée.' }
                 ]
             }
         };
@@ -1789,7 +1791,6 @@
         // ============ Render Menu List ============
         const menuContainer = document.getElementById('menuContainer');
         
-        // Skip starters and tandoor as they are already displayed in editorial sections
         const listCategories = ['mains', 'biryani', 'breads', 'sides', 'desserts'];
         
         listCategories.forEach(categoryKey => {
