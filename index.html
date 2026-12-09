@@ -1191,6 +1191,75 @@
             font-family: 'Jost', sans-serif;
         }
 
+        /* Main Page Intro Section */
+        .main-intro {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .main-intro h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .main-intro p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .highlight-item {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.08);
+        }
+
+        .highlight-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            stroke: var(--gold);
+        }
+
+        .highlight-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .highlight-item p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
         @media (max-width: 768px) {
             nav { padding: 1rem 1.5rem; }
             .nav-links {
@@ -1222,6 +1291,8 @@
             .story-intro { padding: 2rem 1.5rem; }
             .dish-grid { grid-template-columns: 1fr; }
             .chef-quote { padding: 1.5rem; }
+            .main-intro { padding: 2rem 1.5rem; }
+            .highlights-grid { grid-template-columns: 1fr; }
         }
 
         ::-webkit-scrollbar { width: 6px; }
@@ -1273,6 +1344,47 @@
                 <p>A journey through the flavours of the Indian subcontinent</p>
             </div>
         </section>
+
+        <div class="main-intro">
+            <h3>Welcome to Qissa</h3>
+            <p>Since opening our doors in March 2015, we've been dedicated to bringing you authentic regional Indian cuisine crafted with passion and the finest ingredients.</p>
+            <p>Our menu celebrates the diversity of Indian cooking — from the tandoor-grilled delicacies of Punjab to the aromatic biryanis of Hyderabad and the coastal curries of Goa.</p>
+            
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <h4>Authentic Tandoor</h4>
+                    <p>Clay oven imported from Punjab, reaching 480°C for perfect char</p>
+                </div>
+                
+                <div class="highlight-item">
+                    <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    <h4>Fresh Daily</h4>
+                    <p>Spice blends roasted in-house every morning, never pre-ground</p>
+                </div>
+                
+                <div class="highlight-item">
+                    <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <h4>Sourced Directly</h4>
+                    <p>Spices from small farms in Kerala & Rajasthan</p>
+                </div>
+                
+                <div class="highlight-item">
+                    <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <h4>Made with Love</h4>
+                    <p>Every dish tells a story of tradition and passion</p>
+                </div>
+            </div>
+        </div>
 
         <div class="category-nav" id="categoryNav">
             <button class="category-btn active" data-target="starters">Starters</button>
