@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Qissa — Menu</title>
     <link href="https://cdn.jsdelivr.net/fontsource/fonts/cormorant-garamond@latest/latin-400-normal.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/fontsource/fonts/cormorant-garamond@latest/latin-600-normal.css" rel="stylesheet">
@@ -19,6 +19,7 @@
         :root {
             --bg-primary: #f9f7f2;
             --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
             --gold: #a0522d;
             --gold-light: #d2b48c;
             --gold-dark: #8b4513;
@@ -26,6 +27,7 @@
             --text-secondary: #555555;
             --text-muted: #888888;
             --border: rgba(160, 82, 45, 0.2);
+            --border-hover: rgba(160, 82, 45, 0.4);
             --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
         }
 
@@ -41,476 +43,1367 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* =========================================
-           TOP BANNER (Black, Only "QISSA")
-           ========================================= */
+        /* Navigation */
         nav {
             position: fixed;
             top: 0; left: 0;
             width: 100%;
             z-index: 1000;
-            padding: 1.2rem 0;
+            padding: 1.5rem 3rem;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            background: #000000;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(249, 247, 242, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 1rem 3rem;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
         }
 
         .nav-logo {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 8px;
+            color: var(--gold);
+            letter-spacing: 6px;
             text-transform: uppercase;
             cursor: pointer;
-            transition: opacity 0.3s ease;
+            position: relative;
+            transition: transform 0.3s ease;
         }
-        .nav-logo:hover { opacity: 0.8; }
 
-        /* Desktop Top-Right Navigation (Hidden on Mobile) */
-        .desktop-nav {
-            position: absolute;
-            right: 2.5rem;
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links {
             display: flex;
             gap: 2rem;
-            align-items: center;
+            list-style: none;
         }
-        .desktop-nav a {
-            color: rgba(255,255,255,0.7);
+
+        .nav-links a {
+            color: var(--text-secondary);
             text-decoration: none;
             font-size: 0.75rem;
             letter-spacing: 2px;
             text-transform: uppercase;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem 0;
         }
-        .desktop-nav a:hover, .desktop-nav a.active { color: #ffffff; }
-        
-        .desktop-cart-btn {
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .cart-btn {
+            position: relative;
             background: transparent;
-            border: 1px solid rgba(255,255,255,0.3);
-            color: #fff;
-            width: 40px; height: 40px;
+            border: 1px solid var(--border);
+            color: var(--gold);
+            width: 44px; height: 44px;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all 0.3s ease;
-            position: relative;
-        }
-        .desktop-cart-btn:hover { background: #fff; color: #000; }
-        .desktop-cart-btn svg { width: 18px; height: 18px; }
-
-        /* =========================================
-           MOBILE BOTTOM NAVIGATION
-           ========================================= */
-        .mobile-bottom-nav {
-            display: none; /* Hidden on desktop */
+            touch-action: manipulation;
         }
 
-        /* =========================================
-           PAGE SECTIONS
-           ========================================= */
+        .cart-btn:hover {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+        }
+
+        .cart-btn svg { width: 18px; height: 18px; stroke-width: 1.5; }
+
+        .cart-count {
+            position: absolute;
+            top: -5px; right: -5px;
+            background: var(--gold);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cart-count.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Page Sections */
         .page-section {
             display: none;
             min-height: 100vh;
+            padding-top: 80px;
             animation: fadeInPage 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .page-section.active { display: block; }
+
+        .page-section.active {
+            display: block;
+        }
 
         @keyframes fadeInPage {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Hero Section */
+        /* Hero Section - SOLID BLACK, ONLY QISSA */
         .hero {
-            height: 75vh;
-            min-height: 500px;
+            height: 50vh;
+            min-height: 350px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
             position: relative;
-            overflow: hidden;
-            margin-top: 60px; /* Offset for fixed black banner */
+            background-color: #000000;
         }
-        .hero-bg { position: absolute; inset: 0; z-index: 0; }
-        .hero-bg img {
-            width: 100%; height: 100%; object-fit: cover; opacity: 0.9;
-            animation: slowZoom 20s infinite alternate;
-        }
-        @keyframes slowZoom { from { transform: scale(1.05); } to { transform: scale(1.15); } }
 
-        .hero-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
-            z-index: 1;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 1rem;
         }
-        .hero-content { position: relative; z-index: 2; padding: 0 1rem; }
+
         .hero h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(3.5rem, 10vw, 6rem);
-            font-weight: 400; color: #ffffff;
-            letter-spacing: 8px; text-transform: uppercase;
-            margin-bottom: 1rem;
+            font-size: clamp(3.5rem, 12vw, 8rem);
+            font-weight: 400;
+            color: #ffffff;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin: 0;
             animation: slideUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
         }
-        .hero p {
-            font-size: 0.9rem; color: rgba(255,255,255,0.9);
-            letter-spacing: 3px; text-transform: uppercase;
-            animation: slideUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Editorial Split Layout */
         .editorial-section {
-            display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+            width: 100%;
         }
-        .editorial-image { position: relative; overflow: hidden; height: 100%; min-height: 400px; }
-        .editorial-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
-        .editorial-section:hover .editorial-image img { transform: scale(1.03); }
-        
+
+        .editorial-image {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .editorial-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .editorial-section:hover .editorial-image img {
+            transform: scale(1.03);
+        }
+
         .editorial-content {
-            display: flex; flex-direction: column; justify-content: center;
-            padding: 4rem 5rem; background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem 8rem;
+            background: var(--bg-primary);
         }
+
         .editorial-label {
-            font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
-            color: var(--gold); margin-bottom: 1rem; font-weight: 600;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
         }
+
         .editorial-content h2 {
-            font-family: 'Cormorant Garamond', serif; font-size: 3rem;
-            color: var(--text-primary); margin-bottom: 1.5rem; line-height: 1.1; font-weight: 400;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            font-weight: 400;
         }
-        .editorial-content p { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
-        
-        .editorial-list { list-style: none; margin: 1.5rem 0; padding: 0; }
+
+        .editorial-content p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+        }
+
+        .editorial-list {
+            list-style: none;
+            margin: 2rem 0;
+            padding: 0;
+        }
+
         .editorial-list li {
-            font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.6rem;
-            padding-left: 1.5rem; position: relative;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
         }
-        .editorial-list li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
 
-        .btn-group { display: flex; gap: 1.5rem; margin-top: 1rem; align-items: center; }
+        .editorial-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            align-items: center;
+        }
+
         .btn-primary {
-            background: var(--gold); color: #fff; border: none; padding: 1rem 2rem;
-            font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
-            cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            touch-action: manipulation;
         }
-        .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
-        .btn-link {
-            background: none; border: none; color: var(--text-primary);
-            font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
-            cursor: pointer; text-decoration: none; border-bottom: 1px solid var(--text-primary);
-            padding-bottom: 2px; transition: all 0.3s ease;
-        }
-        .btn-link:hover { color: var(--gold); border-color: var(--gold); }
-        .editorial-section.reverse { direction: rtl; }
-        .editorial-section.reverse .editorial-content { direction: ltr; }
 
-        /* Category Nav (Horizontal Scroll on Mobile) */
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            border-bottom: 1px solid var(--text-primary);
+            padding-bottom: 2px;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-link:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .editorial-section.reverse {
+            direction: rtl;
+        }
+
+        .editorial-section.reverse .editorial-content {
+            direction: ltr;
+        }
+
+        /* Category Nav - Mobile Optimized Horizontal Scroll */
         .category-nav {
-            position: sticky; top: 60px; z-index: 100;
-            background: rgba(249, 247, 242, 0.95); backdrop-filter: blur(10px);
-            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-            padding: 1rem 2rem; display: flex; justify-content: center; gap: 1.5rem;
-            flex-wrap: wrap; transition: all 0.3s ease;
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+            background: rgba(249, 247, 242, 0.98);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            display: flex;
+            justify-content: flex-start;
+            gap: 1rem;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            transition: all 0.3s ease;
         }
+        
+        .category-nav::-webkit-scrollbar {
+            display: none;
+        }
+
         .category-btn {
-            background: none; border: none; color: var(--text-muted);
-            font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
-            padding: 0.5rem 1rem; cursor: pointer; transition: all 0.3s ease; position: relative;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            flex-shrink: 0;
+            touch-action: manipulation;
+            white-space: nowrap;
         }
+
         .category-btn::after {
-            content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px;
-            background: var(--gold); transition: all 0.3s ease; transform: translateX(-50%);
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
         }
-        .category-btn.active { color: var(--gold); }
-        .category-btn.active::after { width: 100%; }
+
+        .category-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .category-btn.active {
+            color: var(--gold);
+        }
+
+        .category-btn.active::after {
+            width: 100%;
+        }
 
         /* Menu Container & Items */
-        .menu-container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 6rem; position: relative; z-index: 1; }
-        .menu-section { margin-bottom: 5rem; opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-        .menu-section.visible { opacity: 1; transform: translateY(0); }
-        
-        .section-header { text-align: center; margin-bottom: 3rem; }
-        .section-header h2 {
-            font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 400; color: var(--text-primary); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 0.5rem;
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem 6rem;
+            position: relative;
+            z-index: 1;
         }
-        .section-header .subtitle { font-size: 0.8rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; }
-        .section-divider { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; opacity: 0.5; }
-        .section-divider .line { width: 50px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+        .menu-section {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 400;
+            color: var(--text-primary);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-header .subtitle {
+            font-size: 0.8rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            opacity: 0.5;
+        }
+
+        .section-divider .line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
         .section-divider .dot { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); }
 
-        .menu-items { display: grid; grid-template-columns: 1fr; gap: 0; }
-        .menu-item {
-            display: grid; grid-template-columns: 90px 1fr; gap: 1.5rem;
-            padding: 1.5rem 1rem; border-bottom: 1px solid var(--border);
-            cursor: pointer; transition: all 0.3s ease; position: relative;
-            opacity: 0; transform: translateY(20px); background: transparent;
+        .menu-items {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
         }
-        .menu-item.visible { opacity: 1; transform: translateY(0); }
+
+        .menu-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 2rem;
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            background: transparent;
+            touch-action: manipulation;
+        }
+
+        .menu-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .menu-item:first-child { border-top: 1px solid var(--border); }
-        .menu-item:hover { background: rgba(0, 0, 0, 0.02); padding-left: 1.5rem; }
-        .menu-item:hover .item-image-wrap { transform: scale(1.05); border-color: var(--gold); }
+
+        .menu-item:hover {
+            background: rgba(0, 0, 0, 0.02);
+            padding-left: 2rem;
+        }
+
+        .menu-item:hover .item-image-wrap {
+            transform: scale(1.05);
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(160, 82, 45, 0.15);
+        }
 
         .item-image-wrap {
-            width: 90px; height: 90px; border-radius: 50%; overflow: hidden;
-            position: relative; background: #ffffff; border: 1px solid var(--border);
-            transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; padding: 8px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            flex-shrink: 0;
         }
-        .item-image { width: 100%; height: 100%; object-fit: contain; transition: transform 0.6s ease; display: block; }
-        
-        .item-content { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-        .menu-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; gap: 1rem; }
+
+        .item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.8s ease;
+            display: block;
+        }
+
+        .item-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.8rem;
+            gap: 1rem;
+            position: relative;
+        }
+
         .menu-item-name {
-            font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600;
-            color: var(--text-primary); letter-spacing: 0.5px; transition: color 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
         }
-        .menu-item:hover .menu-item-name { color: var(--gold); }
-        .menu-item-dots { flex: 1; border-bottom: 1px dotted var(--text-muted); opacity: 0.2; min-width: 20px; margin-bottom: 6px; }
-        .menu-item-price { font-size: 1rem; color: var(--gold); font-weight: 500; letter-spacing: 0.5px; white-space: nowrap; }
-        .menu-item-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.6rem; }
-        .menu-item-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+        .menu-item:hover .menu-item-name {
+            color: var(--gold);
+        }
+
+        .menu-item-dots {
+            flex: 1;
+            border-bottom: 1px dotted var(--text-muted);
+            opacity: 0.2;
+            min-width: 20px;
+            margin-bottom: 6px;
+        }
+
+        .menu-item-price {
+            font-family: 'Jost', sans-serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 400;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.8rem;
+            max-width: 90%;
+        }
+
+        .menu-item-tags {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
         .tag {
-            font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase;
-            padding: 0.25rem 0.5rem; border: 1px solid var(--border); color: var(--text-secondary); font-weight: 500;
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.3rem 0.6rem;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-weight: 500;
         }
 
         /* Modal */
         .modal-overlay {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(6px);
-            z-index: 2000; display: flex; align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1.5rem;
+            position: fixed;
+            inset: 0;
+            background: rgba(249, 247, 242, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            padding: 2rem;
         }
-        .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
         .modal {
-            background: #fff; border-radius: 16px; max-width: 800px; width: 100%; max-height: 90vh;
-            overflow-y: auto; transform: scale(0.95) translateY(20px);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
-            display: grid; grid-template-columns: 1fr 1fr;
+            background: #fff;
+            border: 1px solid var(--border);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
         }
-        .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
         .modal-close {
-            position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px;
-            background: #fff; border: 1px solid var(--border); color: var(--text-primary);
-            border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
-            z-index: 10; transition: all 0.3s ease;
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            width: 40px; height: 40px;
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
         }
-        .modal-close:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+        .modal-close:hover {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+        }
+
         .modal-image-container {
-            width: 100%; height: 100%; min-height: 350px; background: #f9f7f2;
-            display: flex; align-items: center; justify-content: center; padding: 2rem;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
         }
-        .modal-image { width: 100%; height: 100%; max-height: 400px; object-fit: contain; display: block; }
-        .modal-body { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
-        .modal-category { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 600; }
-        .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 400; color: var(--text-primary); margin-bottom: 0.5rem; line-height: 1.1; }
-        .modal-price { font-size: 1.4rem; color: var(--gold); margin-bottom: 1.2rem; font-weight: 400; }
-        .modal-desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
-        .modal-tags { display: flex; gap: 0.6rem; margin-bottom: 2rem; flex-wrap: wrap; }
-        .modal-divider { width: 40px; height: 1px; background: var(--gold); margin: 1rem 0 1.5rem; }
-        .modal-actions { display: flex; gap: 1rem; align-items: center; }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .modal-body {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-category {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .modal-price {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .modal-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .modal-tags {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 1rem 0 2rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
         .add-to-order {
-            flex: 1; background: var(--gold); color: #fff; border: none; padding: 1rem;
-            font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
-            cursor: pointer; transition: all 0.3s ease; font-weight: 600;
+            flex: 1;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 1.2rem 2rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            touch-action: manipulation;
         }
-        .add-to-order:hover { background: var(--gold-dark); }
-        .qty-control { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-        .qty-btn { background: none; border: none; color: var(--gold); width: 44px; height: 48px; cursor: pointer; font-size: 1.2rem; }
+
+        .add-to-order:hover {
+            background: var(--gold-dark);
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: var(--gold);
+            width: 48px; height: 52px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.2s ease;
+            touch-action: manipulation;
+        }
+
         .qty-btn:hover { background: rgba(160, 82, 45, 0.1); }
-        .qty-display { color: var(--text-primary); padding: 0 1rem; font-size: 1rem; min-width: 40px; text-align: center; font-weight: 500; }
+
+        .qty-display {
+            color: var(--text-primary);
+            padding: 0 1.5rem;
+            font-size: 1.1rem;
+            min-width: 50px;
+            text-align: center;
+            font-weight: 500;
+        }
 
         /* Toast */
         .toast {
-            position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px);
-            background: #111; color: #fff; padding: 1rem 1.5rem; z-index: 3000;
-            opacity: 0; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            display: flex; align-items: center; gap: 0.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            font-size: 0.9rem; border-radius: 8px; white-space: nowrap;
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-primary);
+            color: #fff;
+            padding: 1rem 2rem;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            text-align: center;
         }
-        .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
-        .toast-icon { width: 20px; height: 20px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.7rem; font-weight: 700; }
 
-        /* Cart Drawer (Bottom Sheet on Mobile) */
+        .toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-icon {
+            width: 24px; height: 24px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Cart Drawer */
         .cart-drawer {
-            position: fixed; top: 0; right: 0; width: 400px; max-width: 90vw; height: 100vh;
-            background: #fff; border-left: 1px solid var(--border); z-index: 1500;
-            transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0; right: 0;
+            width: 420px;
+            max-width: 100%;
+            height: 100vh;
+            background: #fff;
+            border-left: 1px solid var(--border);
+            z-index: 1500;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
         }
-        .cart-drawer.open { transform: translateX(0); }
-        .cart-drawer-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1400;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s ease; backdrop-filter: blur(3px);
-        }
-        .cart-drawer-overlay.open { opacity: 1; pointer-events: all; }
-        .cart-header { padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-        .cart-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--text-primary); letter-spacing: 1px; }
-        .cart-close { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.5rem; }
-        .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
-        .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
-        .cart-item { display: grid; grid-template-columns: 60px 1fr auto; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); align-items: center; }
-        .cart-item-img { width: 60px; height: 60px; object-fit: contain; border: 1px solid var(--border); background: #fff; padding: 4px; border-radius: 6px; }
-        .cart-item-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.2rem; }
-        .cart-item-info p { font-size: 0.8rem; color: var(--text-muted); }
-        .cart-item-price { color: var(--gold); font-size: 0.95rem; font-weight: 600; }
-        .cart-footer { padding: 1.5rem; border-top: 1px solid var(--border); background: var(--bg-primary); }
-        .cart-total { display: flex; justify-content: space-between; margin-bottom: 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--text-primary); }
-        .cart-total span:last-child { color: var(--gold); }
-        .checkout-btn {
-            width: 100%; background: var(--gold); color: #fff; border: none; padding: 1rem;
-            font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
-            cursor: pointer; transition: all 0.3s ease; font-weight: 600; border-radius: 8px;
-        }
-        .checkout-btn:hover { background: var(--gold-dark); }
 
-        .menu-footer { text-align: center; padding: 4rem 2rem; border-top: 1px solid var(--border); background: #fff; }
-        .menu-footer p { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; line-height: 2; }
-        .menu-footer .note { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--text-secondary); font-style: italic; text-transform: none; letter-spacing: 0; margin-bottom: 1.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .cart-drawer.open { transform: translateX(0); }
+
+        .cart-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(249, 247, 242, 0.7);
+            z-index: 1400;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .cart-drawer-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .cart-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-primary);
+        }
+
+        .cart-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+            touch-action: manipulation;
+            padding: 8px;
+        }
+
+        .cart-close:hover { color: var(--gold); }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem 2rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            line-height: 1.8;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 70px 1fr auto;
+            gap: 1.2rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cart-item-img {
+            width: 70px; height: 70px;
+            object-fit: contain;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        .cart-item-info h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cart-item-price {
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .cart-footer {
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg-primary);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--text-primary);
+        }
+
+        .cart-total span:last-child { color: var(--gold); }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 1.2rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            touch-action: manipulation;
+        }
+
+        .checkout-btn:hover {
+            background: var(--gold-dark);
+        }
+
+        .menu-footer {
+            text-align: center;
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+            background: #fff;
+        }
+
+        .menu-footer p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 2.2;
+        }
+
+        .menu-footer .note {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            text-transform: none;
+            letter-spacing: 0;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
         /* Content Pages */
-        .content-page { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; text-align: center; }
-        .content-page h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--gold); margin-bottom: 1.5rem; letter-spacing: 3px; text-transform: uppercase; }
-        .content-page p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem; }
-        
-        .form-group { margin-bottom: 1.5rem; text-align: left; }
-        .form-group label { display: block; color: var(--gold); margin-bottom: 0.5rem; font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; }
+        .content-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .content-page h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .content-page p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
         .form-input {
-            width: 100%; background: rgba(0,0,0,0.03); border: 1px solid var(--border);
-            padding: 1rem; color: var(--text-primary); font-family: 'Jost', sans-serif;
-            font-size: 16px; /* Prevents iOS zoom on focus */
-            outline: none; transition: all 0.3s ease; border-radius: 8px;
+            width: 100%;
+            background: rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            color: var(--text-primary);
+            font-family: 'Jost', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            touch-action: manipulation;
         }
-        .form-input:focus { border-color: var(--gold); background: rgba(0,0,0,0.05); }
-        textarea.form-input { min-height: 120px; resize: vertical; }
+
+        .form-input:focus {
+            border-color: var(--gold);
+            background: rgba(0,0,0,0.05);
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+
         .submit-btn {
-            background: var(--gold); color: #fff; border: none; padding: 1rem 2.5rem;
-            font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
-            cursor: pointer; transition: all 0.3s ease; margin-top: 0.5rem; border-radius: 8px; width: 100%;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            touch-action: manipulation;
         }
-        .submit-btn:hover { background: var(--gold-dark); }
 
-        .event-card { background: #fff; border: 1px solid var(--border); padding: 2rem; margin-bottom: 1.5rem; text-align: left; border-radius: 12px; }
-        .event-date { color: var(--gold); font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 600; }
-        .event-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.8rem; }
+        .submit-btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+        }
 
-        .story-hero-image { width: 100%; max-height: 400px; object-fit: cover; margin-bottom: 2rem; border-radius: 12px; }
-        .story-intro { background: #fff; border: 1px solid var(--border); padding: 2rem; margin-bottom: 2rem; text-align: left; border-radius: 12px; }
-        .story-intro h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 1rem; letter-spacing: 1px; }
+        .event-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+            transition: all 0.4s ease;
+            border-radius: 8px;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .event-date {
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .event-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Story Page Enhancements */
+        .story-hero-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .story-intro {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 3rem;
+            margin-bottom: 3rem;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        .story-intro h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
         .opening-badge {
-            display: inline-flex; align-items: center; gap: 0.8rem; background: rgba(160, 82, 45, 0.08);
-            border: 1px solid var(--gold); padding: 0.8rem 1.5rem; margin-bottom: 1.5rem; border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(160, 82, 45, 0.1);
+            border: 1px solid var(--gold);
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
         }
-        .opening-badge svg { width: 20px; height: 20px; stroke: var(--gold); }
-        .opening-badge .badge-text { font-size: 0.8rem; color: var(--gold-dark); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
-        
-        .signature-dishes { margin: 3rem 0; }
-        .signature-dishes h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold); margin-bottom: 1.5rem; letter-spacing: 2px; text-align: center; }
-        .dish-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
-        .dish-card { background: #fff; border: 1px solid var(--border); overflow: hidden; transition: all 0.3s ease; border-radius: 12px; }
-        .dish-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: var(--shadow); }
-        .dish-card-image { width: 100%; height: 180px; object-fit: cover; display: block; }
-        .dish-card-content { padding: 1.2rem; }
-        .dish-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.5rem; }
-        .dish-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0; }
+
+        .opening-badge svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--gold);
+        }
+
+        .opening-badge .badge-text {
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .signature-dishes {
+            margin: 4rem 0;
+        }
+
+        .signature-dishes h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        .dish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dish-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border-radius: 8px;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .dish-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dish-card-content {
+            padding: 1.5rem;
+        }
+
+        .dish-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .dish-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
         .chef-quote {
-            background: rgba(160, 82, 45, 0.05); border-left: 3px solid var(--gold);
-            padding: 1.5rem 2rem; margin: 2rem 0; text-align: left; border-radius: 0 8px 8px 0;
+            background: rgba(160, 82, 45, 0.05);
+            border-left: 3px solid var(--gold);
+            padding: 2rem 2.5rem;
+            margin: 3rem 0;
+            text-align: left;
+            border-radius: 0 8px 8px 0;
         }
-        .chef-quote p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-secondary); font-style: italic; line-height: 1.6; margin-bottom: 0.8rem; }
-        .chef-quote .chef-name { font-size: 0.8rem; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; font-style: normal; font-family: 'Jost', sans-serif; }
+
+        .chef-quote p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .chef-quote .chef-name {
+            font-size: 0.85rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-style: normal;
+            font-family: 'Jost', sans-serif;
+        }
+
+        .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; touch-action: manipulation; }
+        .mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--gold); margin: 6px 0; transition: all 0.3s ease; }
 
         /* =========================================
-           RESPONSIVE DESIGN (Mobile Optimized)
+           RESPONSIVE DESIGN (MOBILE OPTIMIZED)
            ========================================= */
+        @media (min-width: 769px) {
+            .category-nav {
+                justify-content: center;
+            }
+        }
+
         @media (max-width: 900px) {
-            .editorial-section { grid-template-columns: 1fr; }
-            .editorial-section.reverse { direction: ltr; }
-            .editorial-content { padding: 3rem 2rem; }
-            .modal { grid-template-columns: 1fr; max-height: 85vh; }
-            .modal-image-container { min-height: 200px; max-height: 250px; border-radius: 16px 16px 0 0; }
-            .modal-body { padding: 1.5rem; }
+            .editorial-section {
+                grid-template-columns: 1fr;
+            }
+            .editorial-section.reverse {
+                direction: ltr;
+            }
+            .editorial-image {
+                min-height: 400px;
+            }
+            .editorial-content {
+                padding: 4rem 2rem;
+            }
+            .modal {
+                grid-template-columns: 1fr;
+                max-height: 90vh;
+                width: 92%;
+                border-radius: 16px;
+                overflow: hidden;
+            }
+            .modal-image-container {
+                min-height: 220px;
+                max-height: 250px;
+                padding: 1rem;
+            }
+            .modal-body {
+                padding: 1.5rem;
+                overflow-y: auto;
+            }
         }
 
         @media (max-width: 768px) {
-            .desktop-nav { display: none; }
+            nav { padding: 1rem; }
+            .nav-logo { font-size: 1.5rem; letter-spacing: 3px; }
+            .nav-right { gap: 1rem; }
+            .cart-btn { width: 40px; height: 40px; }
             
-            /* Mobile Bottom Navigation */
-            .mobile-bottom-nav {
-                display: flex;
-                position: fixed;
-                bottom: 0; left: 0;
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; left: 0;
                 width: 100%;
-                background: #ffffff;
-                border-top: 1px solid var(--border);
-                justify-content: space-around;
-                align-items: center;
-                padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
-                z-index: 1000;
-                box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+                background: #000000;
+                flex-direction: column;
+                padding: 2rem 1.5rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
             }
-            .bottom-nav-item {
-                display: flex; flex-direction: column; align-items: center; gap: 4px;
-                color: var(--text-muted); text-decoration: none; font-size: 0.6rem;
-                letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s ease;
-                position: relative; background: none; border: none; cursor: pointer; padding: 5px 10px;
+            .nav-links.open { display: flex; }
+            .nav-links a {
+                color: #ffffff;
+                font-size: 0.9rem;
+                padding: 0.5rem 0;
             }
-            .bottom-nav-item.active { color: var(--gold); }
-            .bottom-nav-item svg { width: 22px; height: 22px; stroke-width: 1.5; }
-            .cart-badge {
-                position: absolute; top: -2px; right: 2px; background: var(--gold); color: #fff;
-                font-size: 0.6rem; font-weight: 700; width: 16px; height: 16px; border-radius: 50%;
-                display: flex; align-items: center; justify-content: center;
-                opacity: 0; transform: scale(0); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            }
-            .cart-badge.visible { opacity: 1; transform: scale(1); }
-
-            .hero { height: 60vh; min-height: 400px; margin-top: 56px; }
-            .hero h1 { letter-spacing: 4px; font-size: 3rem; }
+            .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+            
+            .mobile-toggle { display: block; }
+            
+            .hero { height: 45vh; min-height: 300px; }
+            .hero h1 { letter-spacing: 0.1em; }
+            
             .editorial-content h2 { font-size: 2.2rem; }
-            .btn-group { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .btn-group { 
+                flex-direction: column; 
+                align-items: stretch; 
+                gap: 1rem; 
+            }
+            .btn-primary, .btn-link {
+                text-align: center;
+                display: block;
+                width: 100%;
+            }
             
-            /* Horizontal Scrolling Categories */
             .category-nav {
-                justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto;
-                -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 0.8rem; padding: 1rem 1.2rem;
+                top: 60px;
+                padding: 0.8rem 1rem;
+                gap: 0.8rem;
             }
-            .category-nav::-webkit-scrollbar { display: none; }
-            .category-btn { flex-shrink: 0; font-size: 0.7rem; padding: 0.6rem 1rem; }
+            .category-btn {
+                font-size: 0.7rem;
+                padding: 0.5rem 1rem;
+            }
             
-            .menu-container { padding: 2rem 1rem 6rem; }
-            .menu-item { grid-template-columns: 70px 1fr; gap: 1rem; padding: 1.2rem 0.5rem; align-items: center; }
+            .menu-container { padding: 2rem 1rem 4rem; }
+            .menu-item { 
+                grid-template-columns: 70px 1fr; 
+                gap: 1rem; 
+                padding: 1.2rem 0.5rem; 
+            }
             .item-image-wrap { width: 70px; height: 70px; }
-            .menu-item-name { font-size: 1.1rem; }
-            .menu-item-desc { font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.4rem; }
+            .menu-item-name { font-size: 1.15rem; }
+            .menu-item-desc { font-size: 0.85rem; max-width: 100%; }
             
-            /* Bottom Sheet Cart for Mobile */
-            .cart-drawer {
-                width: 100%; max-width: 100%; height: 80vh; top: auto; bottom: 0;
-                border-left: none; border-top: 1px solid var(--border);
-                border-radius: 24px 24px 0 0; transform: translateY(100%);
-                box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
+            .modal-actions {
+                flex-direction: column;
+                gap: 1rem;
             }
-            .cart-drawer.open { transform: translateY(0); }
+            .add-to-order {
+                width: 100%;
+                text-align: center;
+            }
+            .qty-control {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .cart-drawer { width: 100%; }
+            .cart-header { padding: 1.5rem 1rem; }
+            .cart-items { padding: 1rem; }
+            .cart-footer { padding: 1.5rem 1rem; }
             
-            .modal-actions { flex-direction: column; gap: 1rem; margin-top: 1rem; }
-            .qty-control { width: 100%; justify-content: center; border-radius: 8px; overflow: hidden; }
-            .qty-btn { width: 50px; }
-            .add-to-order { width: 100%; border-radius: 8px; padding: 1rem; }
-            
-            .page-section { padding-bottom: 80px; } /* Space for bottom nav */
-            .menu-footer { padding-bottom: 4rem; }
-            
-            .content-page { padding: 2rem 1.2rem; }
-            .content-page h2 { font-size: 2.2rem; }
+            .story-intro { padding: 2rem 1.5rem; }
+            .chef-quote { padding: 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .content-page { padding: 3rem 1.2rem; }
+            .content-page h2 { font-size: 2.5rem; }
+            .dish-grid { grid-template-columns: 1fr; }
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -520,62 +1413,39 @@
     </style>
 </head>
 <body>
-    <!-- Top Banner: Black, Only "QISSA" -->
     <nav id="navbar">
-        <div class="nav-logo" onclick="switchPage('menu')">QISSA</div>
-        
-        <!-- Desktop Only Navigation -->
-        <div class="desktop-nav">
-            <a href="#" class="active" data-page="menu" onclick="switchPage('menu')">Menu</a>
-            <a href="#" data-page="story" onclick="switchPage('story')">Our Story</a>
-            <a href="#" data-page="reservations" onclick="switchPage('reservations')">Reservations</a>
-            <a href="#" data-page="events" onclick="switchPage('events')">Events</a>
-            <a href="#" data-page="contact" onclick="switchPage('contact')">Contact</a>
-            <button class="desktop-cart-btn" id="desktopCartBtn" aria-label="View order">
+        <div class="nav-logo" onclick="switchPage('menu')">Qissa</div>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-right">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-page="menu">Menu</a></li>
+                <li><a href="#" data-page="story">Our Story</a></li>
+                <li><a href="#" data-page="reservations">Reservations</a></li>
+                <li><a href="#" data-page="events">Events</a></li>
+                <li><a href="#" data-page="contact">Contact</a></li>
+            </ul>
+            <button class="cart-btn" id="cartBtn" aria-label="View order">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
                     <line x1="3" y1="6" x2="21" y2="6"/>
                     <path d="M16 10a4 4 0 01-8 0"/>
                 </svg>
-                <span class="cart-count" style="position:absolute; top:-5px; right:-5px; background:var(--gold); color:#fff; font-size:0.6rem; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; opacity:0; transform:scale(0); transition:all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">0</span>
+                <span class="cart-count" id="cartCount">0</span>
             </button>
         </div>
     </nav>
 
-    <!-- Mobile Bottom Navigation -->
-    <div class="mobile-bottom-nav">
-        <button class="bottom-nav-item active" data-page="menu" onclick="switchPage('menu')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <span>Menu</span>
-        </button>
-        <button class="bottom-nav-item" data-page="story" onclick="switchPage('story')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            <span>Story</span>
-        </button>
-        <button class="bottom-nav-item" data-page="reservations" onclick="switchPage('reservations')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>Book</span>
-        </button>
-        <button class="bottom-nav-item" id="mobileCartBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-            <span>Cart</span>
-            <span class="cart-badge">0</span>
-        </button>
-    </div>
-
     <!-- MENU PAGE -->
     <div id="page-menu" class="page-section active">
         <section class="hero">
-            <div class="hero-bg">
-                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80" alt="Restaurant Ambience">
-            </div>
-            <div class="hero-overlay"></div>
             <div class="hero-content">
-                <h1>Qissa</h1>
-                <p>A journey through the flavours of the Indian subcontinent</p>
+                <h1>QISSA</h1>
             </div>
         </section>
 
+        <!-- Starters Section -->
         <section class="editorial-section" id="starters">
             <div class="editorial-image">
                 <img src="https://i.imgur.com/7EHiuqD.jpg" alt="Delicious Starters">
@@ -583,12 +1453,14 @@
             <div class="editorial-content">
                 <span class="editorial-label">To Begin</span>
                 <h2>Starters that awaken the senses</h2>
-                <p>Our starters are a celebration of bold flavours and delicate textures. From smoky kebabs grilled over open flames to vibrant vegetable preparations.</p>
+                <p>Our starters are a celebration of bold flavours and delicate textures. From smoky kebabs grilled over open flames to vibrant vegetable preparations, each dish is designed to stimulate your appetite and set the tone for the meal ahead.</p>
+                
                 <ul class="editorial-list">
                     <li>Lamb Seekh Kebab with mint chutney</li>
                     <li>Paneer Tikka charred in clay oven</li>
                     <li>South Indian Chicken 65</li>
                 </ul>
+
                 <div class="btn-group">
                     <button class="btn-primary" onclick="openModal(menuData.starters.items[0], 'Starters')">View Menu</button>
                     <a href="#tandoor" class="btn-link">Explore Tandoor →</a>
@@ -596,6 +1468,7 @@
             </div>
         </section>
 
+        <!-- Tandoor Section -->
         <section class="editorial-section reverse" id="tandoor">
             <div class="editorial-image">
                 <img src="https://i.imgur.com/h8bJfKT.jpg" alt="Tandoor Cooking">
@@ -603,12 +1476,14 @@
             <div class="editorial-content">
                 <span class="editorial-label">From the Clay Oven</span>
                 <h2>The art of the Tandoor</h2>
-                <p>In the heart of our kitchen stands a traditional clay tandoor, imported directly from Punjab. Reaching temperatures of 480°C, this ancient oven imparts a distinctive smoky flavour.</p>
+                <p>In the heart of our kitchen stands a traditional clay tandoor, imported directly from Punjab. Reaching temperatures of 480°C, this ancient oven imparts a distinctive smoky flavour and perfect char that cannot be replicated by modern equipment.</p>
+                
                 <ul class="editorial-list">
                     <li>24-hour marinated Tandoori Chicken</li>
                     <li>Premium Lamb Chops over charcoal</li>
                     <li>Whole Sea Bream with ajwain</li>
                 </ul>
+
                 <div class="btn-group">
                     <button class="btn-primary" onclick="openModal(menuData.tandoor.items[0], 'Tandoor')">View Tandoor Menu</button>
                     <a href="#mains" class="btn-link">See Mains →</a>
@@ -616,6 +1491,7 @@
             </div>
         </section>
 
+        <!-- Restored Original Menu Display -->
         <div class="category-nav" id="categoryNav">
             <button class="category-btn active" data-target="starters">Starters</button>
             <button class="category-btn" data-target="tandoor">Tandoor</button>
@@ -630,52 +1506,71 @@
 
         <footer class="menu-footer">
             <p class="note">"Every dish tells a story of tradition, passion and the finest ingredients"</p>
-            <p>All prices include VAT · Please inform us of any dietary requirements</p>
+            <p>All prices include VAT · Please inform us of any dietary requirements or allergies</p>
             <p>A discretionary 12.5% service charge will be added to your bill</p>
         </footer>
     </div>
 
     <!-- OUR STORY PAGE -->
     <div id="page-story" class="page-section">
-        <section class="hero" style="height: 40vh; min-height: 300px;">
+        <section class="hero" style="height: 40vh; min-height: 250px;">
             <div class="hero-content">
                 <h1>Our Story</h1>
-                <p>Heritage, Passion & Culinary Art</p>
             </div>
         </section>
         <div class="content-page">
             <img class="story-hero-image" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" alt="Qissa Restaurant Interior">
+            
             <div class="opening-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
                 <span class="badge-text">Established March 2015</span>
             </div>
+
             <div class="story-intro">
                 <h3>Welcome to Qissa</h3>
-                <p>Founded in March 2015, Qissa was born from a desire to share the rich culinary heritage of the Indian subcontinent. Our name, meaning "story" in Urdu, reflects our belief that every dish has a narrative woven into its spices.</p>
+                <p>Founded in March 2015, Qissa was born from a desire to share the rich culinary heritage of the Indian subcontinent with London. Our name, meaning "story" in Urdu, reflects our belief that every dish has a narrative woven into its spices and techniques.</p>
             </div>
-            <p>Our Executive Chef, trained in the royal kitchens of Hyderabad, brings decades of experience to every plate. We source our spices directly from small farms in Kerala and Rajasthan.</p>
+
+            <p>Our Executive Chef, trained in the royal kitchens of Hyderabad and the street food hubs of Delhi, brings decades of experience to every plate. We source our spices directly from small farms in Kerala and Rajasthan, ensuring authenticity in every bite.</p>
+
             <div class="chef-quote">
-                <p>"Cooking is not just about feeding people; it's about telling stories through flavour, aroma and tradition."</p>
+                <p>"Cooking is not just about feeding people; it's about telling stories through flavour, aroma and tradition. Every spice blend I create carries memories of my grandmother's kitchen in Hyderabad."</p>
                 <div class="chef-name">— Chef Arjun Mehta, Executive Chef</div>
             </div>
+
             <div class="signature-dishes">
                 <h3>Our Signature Dishes</h3>
                 <div class="dish-grid">
                     <div class="dish-card">
                         <img class="dish-card-image" src="https://i.imgur.com/BpwuUfG.jpg" alt="Butter Chicken">
-                        <div class="dish-card-content"><h4>Butter Chicken</h4><p>Tandoor-roasted chicken in a velvety tomato, butter and cream sauce.</p></div>
+                        <div class="dish-card-content">
+                            <h4>Butter Chicken</h4>
+                            <p>Tandoor-roasted chicken in a velvety tomato, butter and cream sauce with fenugreek.</p>
+                        </div>
                     </div>
                     <div class="dish-card">
                         <img class="dish-card-image" src="https://i.imgur.com/fDAMqeF.jpg" alt="Hyderabadi Lamb Biryani">
-                        <div class="dish-card-content"><h4>Hyderabadi Lamb Biryani</h4><p>Aged basmati rice layered with tender lamb, saffron, and sealed with dough.</p></div>
+                        <div class="dish-card-content">
+                            <h4>Hyderabadi Lamb Biryani</h4>
+                            <p>Aged basmati rice layered with tender lamb, saffron, fried onions and sealed with dough.</p>
+                        </div>
                     </div>
                     <div class="dish-card">
                         <img class="dish-card-image" src="https://i.imgur.com/bSomLP1.jpg" alt="Nizami Lamb Shank">
-                        <div class="dish-card-content"><h4>Nizami Lamb Shank</h4><p>Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend.</p></div>
+                        <div class="dish-card-content">
+                            <h4>Nizami Lamb Shank</h4>
+                            <p>Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend.</p>
+                        </div>
                     </div>
                     <div class="dish-card">
                         <img class="dish-card-image" src="https://i.imgur.com/pJCQgN5.jpg" alt="Gulab Jamun">
-                        <div class="dish-card-content"><h4>Gulab Jamun</h4><p>Warm milk dumplings soaked in rose and cardamom syrup.</p></div>
+                        <div class="dish-card-content">
+                            <h4>Gulab Jamun</h4>
+                            <p>Warm milk dumplings soaked in rose and cardamom syrup, served with pistachio crumble.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -684,19 +1579,40 @@
 
     <!-- RESERVATIONS PAGE -->
     <div id="page-reservations" class="page-section">
-        <section class="hero" style="height: 40vh; min-height: 300px;">
-            <div class="hero-content"><h1>Reservations</h1><p>Secure Your Table</p></div>
+        <section class="hero" style="height: 40vh; min-height: 250px;">
+            <div class="hero-content">
+                <h1>Reservations</h1>
+            </div>
         </section>
         <div class="content-page">
-            <p style="margin-bottom: 2rem;">We recommend booking in advance. For parties larger than 8, please contact us directly.</p>
+            <p style="margin-bottom: 3rem;">We recommend booking in advance, especially for weekend evenings. For parties larger than 8, please contact us directly.</p>
             <form id="reservationForm" onsubmit="handleReservation(event)">
-                <div class="form-group"><label>Name</label><input type="text" class="form-input" required placeholder="Your full name"></div>
-                <div class="form-group"><label>Email</label><input type="email" class="form-input" required placeholder="your@email.com"></div>
-                <div class="form-group"><label>Date & Time</label><input type="datetime-local" class="form-input" required></div>
-                <div class="form-group"><label>Guests</label>
-                    <select class="form-input"><option>2 People</option><option>3 People</option><option>4 People</option><option>5 People</option><option>6+ People</option></select>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-input" required placeholder="Your full name">
                 </div>
-                <div class="form-group"><label>Special Requests</label><textarea class="form-input" placeholder="Allergies, special occasions, etc."></textarea></div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-input" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Date & Time</label>
+                    <input type="datetime-local" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Guests</label>
+                    <select class="form-input">
+                        <option>2 People</option>
+                        <option>3 People</option>
+                        <option>4 People</option>
+                        <option>5 People</option>
+                        <option>6+ People</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Special Requests</label>
+                    <textarea class="form-input" placeholder="Allergies, special occasions, etc."></textarea>
+                </div>
                 <button type="submit" class="submit-btn">Request Reservation</button>
             </form>
         </div>
@@ -704,8 +1620,10 @@
 
     <!-- EVENTS PAGE -->
     <div id="page-events" class="page-section">
-        <section class="hero" style="height: 40vh; min-height: 300px;">
-            <div class="hero-content"><h1>Events</h1><p>Private Dining & Celebrations</p></div>
+        <section class="hero" style="height: 40vh; min-height: 250px;">
+            <div class="hero-content">
+                <h1>Events</h1>
+            </div>
         </section>
         <div class="content-page">
             <div class="event-card">
@@ -728,18 +1646,35 @@
 
     <!-- CONTACT PAGE -->
     <div id="page-contact" class="page-section">
-        <section class="hero" style="height: 40vh; min-height: 300px;">
-            <div class="hero-content"><h1>Contact</h1><p>Get in Touch</p></div>
+        <section class="hero" style="height: 40vh; min-height: 250px;">
+            <div class="hero-content">
+                <h1>Contact</h1>
+            </div>
         </section>
         <div class="content-page">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; text-align: left; margin-bottom: 3rem;">
-                <div><h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.5rem;">Location</h3><p style="color: var(--text-secondary); font-size: 0.95rem;">123 Spice Route Lane<br>London, UK EC1A 1BB</p></div>
-                <div><h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.5rem;">Hours</h3><p style="color: var(--text-secondary); font-size: 0.95rem;">Mon-Thu: 12pm - 10pm<br>Fri-Sat: 12pm - 11pm<br>Sun: 12pm - 9:30pm</p></div>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; text-align: left; margin-bottom: 3rem;">
+                <div>
+                    <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 1rem;">Location</h3>
+                    <p style="color: var(--text-secondary);">123 Spice Route Lane<br>London, UK EC1A 1BB</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 1rem;">Hours</h3>
+                    <p style="color: var(--text-secondary);">Mon-Thu: 12pm - 10pm<br>Fri-Sat: 12pm - 11pm<br>Sun: 12pm - 9:30pm</p>
+                </div>
             </div>
             <form id="contactForm" onsubmit="handleContact(event)">
-                <div class="form-group"><label>Name</label><input type="text" class="form-input" required></div>
-                <div class="form-group"><label>Email</label><input type="email" class="form-input" required></div>
-                <div class="form-group"><label>Message</label><textarea class="form-input" required></textarea></div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea class="form-input" required></textarea>
+                </div>
                 <button type="submit" class="submit-btn">Send Message</button>
             </form>
         </div>
@@ -806,16 +1741,23 @@
                 window.scrollTo(0, 0);
             }
 
-            // Update desktop nav active state
-            document.querySelectorAll('.desktop-nav a').forEach(link => {
-                link.classList.toggle('active', link.dataset.page === pageId);
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
             });
 
-            // Update mobile nav active state
-            document.querySelectorAll('.bottom-nav-item').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.page === pageId);
-            });
+            document.getElementById('navLinks').classList.remove('open');
         }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.dataset.page;
+                switchPage(pageId);
+            });
+        });
 
         function handleReservation(e) {
             e.preventDefault();
@@ -832,73 +1774,87 @@
         // ============ Menu Data ============
         const menuData = {
             starters: {
-                title: 'Starters', subtitle: 'To Begin',
+                title: 'Starters',
+                subtitle: 'To Begin',
                 items: [
-                    { name: 'Lamb Seekh Kebab', price: 12, desc: 'Minced lamb seasoned with aromatic spices, grilled on skewers in our tandoor.', tags: ['gf'], image: 'https://i.imgur.com/7EHiuqD.jpg', fullDesc: 'Our lamb seekh kebab is crafted from premium minced lamb, hand-blended with ginger, garlic, green chillies and a secret spice mix. Each skewer is shaped by hand and grilled to perfection.' },
-                    { name: 'Paneer Tikka', price: 10, desc: 'Cottage cheese marinated in yoghurt and spices, charred in the tandoor.', tags: ['veg', 'gf'], image: 'https://i.imgur.com/NU8GoeG.jpg', fullDesc: 'Cubes of fresh cottage cheese are marinated overnight in a vibrant blend of yoghurt, Kashmiri chilli, kasuri methi and aromatic spices.' },
-                    { name: 'Chicken 65', price: 11, desc: 'Crispy fried chicken tossed with curry leaves, green chillies and South Indian spices.', tags: ['spicy'], image: 'https://i.imgur.com/sGR1MFs.jpg', fullDesc: 'A South Indian classic reimagined. Tender chicken pieces are marinated in a spicy yoghurt blend, deep-fried to golden perfection.' },
-                    { name: 'Beef Dhokla', price: 13, desc: 'Slow-cooked shredded beef tempered with mustard seeds, curry leaves and coconut.', tags: ['chef'], image: 'https://i.imgur.com/TEUypom.jpg', fullDesc: 'A unique fusion creation. Slow-braised beef is shredded and tempered with black mustard seeds, fresh curry leaves, grated coconut and tamarind.' },
-                    { name: 'King Prawn Malai', price: 15, desc: 'Tiger prawns marinated in cream, cashew paste and mild spices, delicately grilled.', tags: ['gf'], image: 'https://i.imgur.com/Bi8w7lS.jpg', fullDesc: 'Jumbo tiger prawns are marinated in a luxurious blend of fresh cream, ground cashews, cardamom and white pepper.' },
-                    { name: 'Bhuna Mushrooms', price: 9, desc: 'Wild mushrooms sautéed with roasted cumin, coriander and a hint of kasuri methi.', tags: ['veg', 'gf'], image: 'https://i.imgur.com/A2LWmD1.jpg', fullDesc: 'A selection of wild mushrooms are bhuna-style cooked with freshly roasted cumin and coriander, tomatoes, ginger and dried fenugreek.' }
+                    { name: 'Lamb Seekh Kebab', price: 12, desc: 'Minced lamb seasoned with aromatic spices, grilled on skewers in our tandoor, served with mint chutney', tags: ['gf'], image: 'https://i.imgur.com/7EHiuqD.jpg', fullDesc: 'Our lamb seekh kebab is crafted from premium minced lamb, hand-blended with ginger, garlic, green chillies and a secret spice mix. Each skewer is shaped by hand and grilled to perfection in our clay tandoor.' },
+                    { name: 'Paneer Tikka', price: 10, desc: 'Cottage cheese marinated in yoghurt and spices, charred in the tandoor with peppers and onions', tags: ['veg', 'gf'], image: 'https://i.imgur.com/NU8GoeG.jpg', fullDesc: 'Cubes of fresh cottage cheese are marinated overnight in a vibrant blend of yoghurt, Kashmiri chilli, kasuri methi and aromatic spices. Skewered with bell peppers and onions, then charred in our tandoor.' },
+                    { name: 'Chicken 65', price: 11, desc: 'Crispy fried chicken tossed with curry leaves, green chillies and a tangy South Indian spice blend', tags: ['spicy'], image: 'https://i.imgur.com/sGR1MFs.jpg', fullDesc: 'A South Indian classic reimagined. Tender chicken pieces are marinated in a spicy yoghurt blend, deep-fried to golden perfection, then tossed in a fiery tempering of curry leaves.' },
+                    { name: 'Beef Dhokla', price: 13, desc: 'Slow-cooked shredded beef tempered with mustard seeds, curry leaves and coconut', tags: ['chef'], image: 'https://i.imgur.com/TEUypom.jpg', fullDesc: 'A unique fusion creation. Slow-braised beef is shredded and tempered with black mustard seeds, fresh curry leaves, grated coconut and a whisper of tamarind.' },
+                    { name: 'King Prawn Malai', price: 15, desc: 'Tiger prawns marinated in cream, cashew paste and mild spices, delicately grilled', tags: ['gf'], image: 'https://i.imgur.com/Bi8w7lS.jpg', fullDesc: 'Jumbo tiger prawns are marinated in a luxurious blend of fresh cream, ground cashews, cardamom and white pepper. Gently grilled in the tandoor until just cooked through.' },
+                    { name: 'Bhuna Masala Mushrooms', price: 9, desc: 'Wild mushrooms sautéed with roasted cumin, coriander and a hint of kasuri methi', tags: ['veg', 'gf'], image: 'https://i.imgur.com/A2LWmD1.jpg', fullDesc: 'A selection of wild mushrooms — shiitake, oyster and chestnut — are bhuna-style cooked with freshly roasted cumin and coriander, tomatoes, ginger and a touch of dried fenugreek.' }
                 ]
             },
             tandoor: {
-                title: 'Tandoor', subtitle: 'From the Clay Oven',
+                title: 'Tandoor',
+                subtitle: 'From the Clay Oven',
                 items: [
-                    { name: 'Tandoori Chicken', price: 16, desc: 'Half chicken marinated for 24 hours in yoghurt, Kashmiri chilli and spices.', tags: ['gf'], image: 'https://i.imgur.com/h8bJfKT.jpg', fullDesc: 'Our signature tandoori chicken begins with a whole half-chicken, scored and marinated for a full 24 hours in thick yoghurt, Kashmiri red chilli and house garam masala.' },
-                    { name: 'Lamb Chops', price: 22, desc: 'Premium lamb cutlets marinated in raw papaya and spice, cooked over charcoal.', tags: ['chef', 'gf'], image: 'https://i.imgur.com/VSP5RNx.jpg', fullDesc: 'The finest lamb cutlets, tenderised with raw papaya and marinated in a robust blend of spices including black cardamom, clove and mustard oil.' },
-                    { name: 'Whole Sea Bream', price: 24, desc: 'Whole fish stuffed with ajwain and mustard, grilled in the tandoor.', tags: ['gf'], image: 'https://i.imgur.com/R8uDXqe.jpg', fullDesc: 'A whole sea bream, scored and stuffed with a fragrant mix of ajwain, mustard paste, turmeric and green mango.' },
-                    { name: 'Mixed Grill', price: 26, desc: 'A selection of tandoor-cooked lamb seekh, chicken tikka, prawn and paneer tikka.', tags: ['gf'], image: 'https://i.imgur.com/KJmSRkI.jpg', fullDesc: 'The ultimate tandoor experience. A generous platter featuring our lamb seekh kebab, chicken tikka, king prawn malai and paneer tikka.' }
+                    { name: 'Tandoori Chicken', price: 16, desc: 'Half chicken marinated for 24 hours in yoghurt, Kashmiri chilli and aromatic spices', tags: ['gf'], image: 'https://i.imgur.com/h8bJfKT.jpg', fullDesc: 'Our signature tandoori chicken begins with a whole half-chicken, scored and marinated for a full 24 hours in thick yoghurt, Kashmiri red chilli, ginger-garlic paste and our house garam masala.' },
+                    { name: 'Lamb Chops', price: 22, desc: 'Premium lamb cutlets marinated in raw papaya and spice, cooked over charcoal', tags: ['chef', 'gf'], image: 'https://i.imgur.com/VSP5RNx.jpg', fullDesc: 'The finest lamb cutlets, tenderised with raw papaya and marinated in a robust blend of spices including black cardamom, clove and mustard oil. Cooked over charcoal in our tandoor.' },
+                    { name: 'Whole Sea Bream', price: 24, desc: 'Whole fish stuffed with ajwain and mustard, grilled in the tandoor with a squeeze of lime', tags: ['gf'], image: 'https://i.imgur.com/R8uDXqe.jpg', fullDesc: 'A whole sea bream, scored and stuffed with a fragrant mix of ajwain (carom seeds), mustard paste, turmeric and green mango. Grilled whole in the tandoor.' },
+                    { name: 'Mixed Grill', price: 26, desc: 'A selection of tandoor-cooked lamb seekh, chicken tikka, prawn and paneer tikka', tags: ['gf'], image: 'https://i.imgur.com/KJmSRkI.jpg', fullDesc: 'The ultimate tandoor experience. A generous platter featuring our lamb seekh kebab, chicken tikka, king prawn malai and paneer tikka.' }
                 ]
             },
             mains: {
-                title: 'Mains', subtitle: 'The Heart of the Meal',
+                title: 'Mains',
+                subtitle: 'The Heart of the Meal',
                 items: [
-                    { name: 'Butter Chicken', price: 17, desc: 'Tandoor-roasted chicken in a velvety tomato, butter and cream sauce.', tags: ['gf'], image: 'https://i.imgur.com/BpwuUfG.jpg', fullDesc: 'Perhaps the most beloved of all Indian dishes. Features tandoor-roasted chicken simmered in a silky, rich sauce of tomatoes, butter, cream and kasuri methi.' },
-                    { name: 'Lamb Rogan Josh', price: 19, desc: 'Tender lamb shoulder slow-braised in Kashmiri chillies, fennel and whole spices.', tags: ['spicy', 'gf'], image: 'https://i.imgur.com/K3417D3.jpg', fullDesc: 'A Kashmiri masterpiece. Tender lamb shoulder is slow-braised for hours in a fragrant gravy of Kashmiri chillies, fennel, ginger and whole spices.' },
-                    { name: 'Chicken Karahi', price: 17, desc: 'Chicken wok-tossed with fresh tomatoes, green chillies, ginger and coriander.', tags: ['spicy'], image: 'https://i.imgur.com/bvmI3MZ.jpg', fullDesc: 'Cooked in a traditional karahi over high flame, chicken pieces are tossed with freshly chopped tomatoes, fiery green chillies and coriander.' },
-                    { name: 'Daal Makhani', price: 14, desc: 'Black lentils simmered overnight with butter, cream and tandoor smoke.', tags: ['veg', 'chef'], image: 'https://i.imgur.com/5jKNYUA.jpg', fullDesc: 'Our daal makhani is a labour of love. Whole black lentils and kidney beans are simmered overnight with generous amounts of butter and cream.' },
-                    { name: 'Nizami Lamb Shank', price: 24, desc: 'Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend.', tags: ['chef', 'gf'], image: 'https://i.imgur.com/bSomLP1.jpg', fullDesc: 'A dish fit for royalty. A whole lamb shank is braised for eight hours in a fragrant gravy of saffron, brown onions, dried fruits and Nizami spices.' }
+                    { name: 'Butter Chicken', price: 17, desc: 'Tandoor-roasted chicken in a velvety tomato, butter and cream sauce with fenugreek', tags: ['gf'], image: 'https://i.imgur.com/BpwuUfG.jpg', fullDesc: 'Perhaps the most beloved of all Indian dishes. Our butter chicken features tandoor-roasted chicken pieces simmered in a silky, rich sauce of tomatoes, butter, cream and kasuri methi.' },
+                    { name: 'Lamb Rogan Josh', price: 19, desc: 'Tender lamb shoulder slow-braised in Kashmiri chillies, fennel and a blend of whole spices', tags: ['spicy', 'gf'], image: 'https://i.imgur.com/K3417D3.jpg', fullDesc: 'A Kashmiri masterpiece. Tender lamb shoulder is slow-braised for hours in a fragrant gravy of Kashmiri chillies, fennel, ginger and a secret blend of whole spices.' },
+                    { name: 'Chicken Karahi', price: 17, desc: 'Chicken wok-tossed with fresh tomatoes, green chillies, ginger and coriander in a thick masala', tags: ['spicy'], image: 'https://i.imgur.com/bvmI3MZ.jpg', fullDesc: 'Cooked in a traditional karahi (wok) over high flame, chicken pieces are tossed with freshly chopped tomatoes, fiery green chillies, julienned ginger and generous handfuls of coriander.' },
+                    { name: 'Prawn Bhuna', price: 21, desc: 'King prawns cooked in a rich, reduced onion and tomato masala with caramelised spices', tags: ['gf'], image: 'https://i.imgur.com/UGJRvJC.jpg', fullDesc: 'King prawns are bhuna-style cooked — meaning the spices are slowly fried until caramelised and the onions melt into a thick, intense masala.' },
+                    { name: 'Daal Makhani', price: 14, desc: 'Black lentils simmered overnight with butter, cream and a touch of smoke from the tandoor', tags: ['veg', 'chef'], image: 'https://i.imgur.com/5jKNYUA.jpg', fullDesc: 'Our daal makhani is a labour of love. Whole black lentils and kidney beans are simmered overnight with generous amounts of butter and cream, then finished with a dhungar smoke.' },
+                    { name: 'Goan Fish Curry', price: 20, desc: 'Line-caught cod in a coconut and kokum curry with roasted coriander and red chilli', tags: ['gf'], image: 'https://i.imgur.com/AJJG1WG.jpg', fullDesc: 'A taste of the Goan coast. Line-caught cod is gently poached in a vibrant coconut milk curry, soured with kokum and spiced with roasted coriander, cumin and Byadgi red chilli.' },
+                    { name: 'Nizami Lamb Shank', price: 24, desc: 'Lamb shank braised for 8 hours in saffron, dried fruits and royal spice blend', tags: ['chef', 'gf'], image: 'https://i.imgur.com/bSomLP1.jpg', fullDesc: 'A dish fit for royalty. A whole lamb shank is braised for eight hours in a fragrant gravy of saffron, brown onions, dried fruits and a Nizami spice blend of mace, nutmeg and rose petals.' },
+                    { name: 'Palak Paneer', price: 14, desc: 'Fresh spinach purée with cottage cheese, tempered with garlic, cumin and a whisper of cream', tags: ['veg', 'gf'], image: 'https://i.imgur.com/joanRdo.jpg', fullDesc: 'Vibrant green spinach is blanched, puréed and simmered with cubes of fresh paneer, garlic, green chilli and a tempering of cumin seeds in ghee.' }
                 ]
             },
             biryani: {
-                title: 'Biryani', subtitle: 'Layered & Sealed',
+                title: 'Biryani',
+                subtitle: 'Layered & Sealed',
                 items: [
-                    { name: 'Hyderabadi Lamb Biryani', price: 19, desc: 'Aged basmati rice layered with tender lamb, saffron, fried onions.', tags: ['chef'], image: 'https://i.imgur.com/fDAMqeF.jpg', fullDesc: 'The king of biryanis. Aged long-grain basmati rice is par-boiled with whole spices, then layered with marinated lamb, saffron-infused milk and crispy fried onions.' },
-                    { name: 'Chicken Dum Biryani', price: 17, desc: 'Fragrant rice slow-cooked with marinated chicken, mint, and whole spices.', tags: [], image: 'https://i.imgur.com/nzaVYh5.jpg', fullDesc: 'Chicken marinated in yoghurt and spices is layered with fragrant basmati rice, fresh mint, coriander and saffron. Sealed and cooked slowly.' },
-                    { name: 'Vegetable Biryani', price: 14, desc: 'Seasonal vegetables with saffron rice, cashews, raisins and whole spices.', tags: ['veg'], image: 'https://i.imgur.com/EHsElJl.jpg', fullDesc: 'A celebration of seasonal vegetables layered with saffron-infused basmati rice, toasted cashews, plump raisins and whole spices.' }
+                    { name: 'Hyderabadi Lamb Biryani', price: 19, desc: 'Aged basmati rice layered with tender lamb, saffron, fried onions and sealed with dough', tags: ['chef'], image: 'https://i.imgur.com/fDAMqeF.jpg', fullDesc: 'The king of biryanis. Aged long-grain basmati rice is par-boiled with whole spices, then layered with marinated lamb, saffron-infused milk, crispy fried onions and fresh mint.' },
+                    { name: 'Chicken Dum Biryani', price: 17, desc: 'Fragrant rice slow-cooked with marinated chicken, mint, and whole spices in the traditional dum style', tags: [], image: 'https://i.imgur.com/nzaVYh5.jpg', fullDesc: 'Chicken marinated in yoghurt and spices is layered with fragrant basmati rice, fresh mint, coriander and saffron. Sealed and cooked slowly.' },
+                    { name: 'Prawn Biryani', price: 21, desc: 'Tiger prawns with basmati rice, coconut milk, curry leaves and a Malabar spice blend', tags: [], image: 'https://i.imgur.com/UeGLVnb.jpg', fullDesc: 'A coastal-inspired biryani. Tiger prawns are cooked with basmati rice in a fragrant Malabar-style masala with coconut milk, curry leaves, black pepper and tamarind.' },
+                    { name: 'Vegetable Biryani', price: 14, desc: 'Seasonal vegetables with saffron rice, cashews, raisins and aromatic whole spices', tags: ['veg'], image: 'https://i.imgur.com/EHsElJl.jpg', fullDesc: 'A celebration of seasonal vegetables — carrot, bean, pea, cauliflower and potato — layered with saffron-infused basmati rice, toasted cashews, plump raisins and whole spices.' }
                 ]
             },
             breads: {
-                title: 'Breads', subtitle: 'Fresh from the Tandoor',
+                title: 'Breads',
+                subtitle: 'Fresh from the Tandoor',
                 items: [
-                    { name: 'Plain Naan', price: 3.5, desc: 'Soft leavened bread baked against the walls of our clay oven.', tags: ['veg'], image: 'https://i.imgur.com/jPngyRe.jpg', fullDesc: 'Our classic naan is made from a soft, yeasted dough, stretched by hand and slapped against the searing walls of our tandoor.' },
-                    { name: 'Garlic & Coriander Naan', price: 4.5, desc: 'Naan topped with fresh garlic, coriander and brushed with ghee.', tags: ['veg'], image: 'https://i.imgur.com/HIA9BVE.jpg', fullDesc: 'Our signature naan, topped with finely chopped garlic and fresh coriander before baking, then lavishly brushed with melted ghee.' },
-                    { name: 'Peshwari Naan', price: 5, desc: 'Sweet naan filled with coconut, sultanas and almonds.', tags: ['veg'], image: 'https://i.imgur.com/tVeBKAA.jpg', fullDesc: 'A sweet contrast to spicy curries. This naan is stuffed with a mixture of desiccated coconut, sultanas, chopped almonds and a touch of sugar.' },
-                    { name: 'Keema Naan', price: 5.5, desc: 'Crispy naan stuffed with spiced minced lamb and fresh herbs.', tags: [], image: 'https://i.imgur.com/TKBeRp4.jpg', fullDesc: 'A hearty, indulgent bread. Soft naan dough is stuffed with spiced minced lamb, ginger, green chilli and fresh coriander.' }
+                    { name: 'Plain Naan', price: 3.5, desc: 'Soft leavened bread baked against the walls of our clay oven', tags: ['veg'], image: 'https://i.imgur.com/jPngyRe.jpg', fullDesc: 'Our classic naan is made from a soft, yeasted dough, stretched by hand and slapped against the searing walls of our tandoor.' },
+                    { name: 'Garlic & Coriander Naan', price: 4.5, desc: 'Naan topped with fresh garlic, coriander and brushed with ghee', tags: ['veg'], image: 'https://i.imgur.com/HIA9BVE.jpg', fullDesc: 'Our signature naan, topped with finely chopped garlic and fresh coriander before baking, then lavishly brushed with melted ghee.' },
+                    { name: 'Peshwari Naan', price: 5, desc: 'Sweet naan filled with coconut, sultanas and almonds', tags: ['veg'], image: 'https://i.imgur.com/tVeBKAA.jpg', fullDesc: 'A sweet contrast to spicy curries. This naan is stuffed with a mixture of desiccated coconut, sultanas, chopped almonds and a touch of sugar.' },
+                    { name: 'Keema Naan', price: 5.5, desc: 'Crispy naan stuffed with spiced minced lamb and fresh herbs', tags: [], image: 'https://i.imgur.com/TKBeRp4.jpg', fullDesc: 'A hearty, indulgent bread. Soft naan dough is stuffed with spiced minced lamb, ginger, green chilli and fresh coriander.' },
+                    { name: 'Cheese Chilli Naan', price: 5.5, desc: 'Naan filled with melted cheese and green chillies', tags: ['veg'], image: 'https://i.imgur.com/ObzVtxL.jpg', fullDesc: 'Our most popular naan variation. Stuffed with melted mozzarella and chopped green chillies, then baked until the cheese is molten.' }
                 ]
             },
             sides: {
-                title: 'Sides', subtitle: 'Accompaniments',
+                title: 'Sides',
+                subtitle: 'Accompaniments',
                 items: [
-                    { name: 'Pilau Rice', price: 4, desc: 'Basmati rice cooked with whole spices and saffron.', tags: ['veg', 'gf'], image: 'https://i.imgur.com/0Aaoytl.jpg', fullDesc: 'Long-grain basmati rice, gently cooked with whole spices and infused with saffron strands.' },
-                    { name: 'Tarka Daal', price: 5, desc: 'Yellow lentils tempered with cumin, garlic and dried red chilli.', tags: ['veg', 'gf'], image: 'https://i.imgur.com/CIHfaUi.jpg', fullDesc: 'Yellow lentils cooked until soft, then tempered in ghee with cumin seeds, garlic, dried red chilli and asafoetida.' },
-                    { name: 'Bombay Potatoes', price: 5, desc: 'Crispy potatoes tossed with mustard seeds, turmeric and fresh coriander.', tags: ['veg', 'gf'], image: 'https://i.imgur.com/dIFv5iR.jpg', fullDesc: 'Par-boiled potatoes are pan-fried until crisp, then tossed with black mustard seeds, turmeric, cumin and green chilli.' },
-                    { name: 'Raita', price: 3, desc: 'Cool yoghurt with cucumber, mint and a pinch of roasted cumin.', tags: ['veg', 'gf'], image: 'https://i.imgur.com/BUR9e6b.jpg', fullDesc: 'Thick, creamy yoghurt whisked with grated cucumber, chopped mint, a pinch of roasted cumin and black salt.' }
+                    { name: 'Pilau Rice', price: 4, desc: 'Basmati rice cooked with whole spices and saffron', tags: ['veg', 'gf'], image: 'https://i.imgur.com/0Aaoytl.jpg', fullDesc: 'Long-grain basmati rice, gently cooked with whole spices — cardamom, cinnamon, clove, bay — and infused with saffron strands.' },
+                    { name: 'Tarka Daal', price: 5, desc: 'Yellow lentils tempered with cumin, garlic and dried red chilli', tags: ['veg', 'gf'], image: 'https://i.imgur.com/CIHfaUi.jpg', fullDesc: 'Yellow lentils cooked until soft, then tempered (tarka) in ghee with cumin seeds, garlic, dried red chilli and a pinch of asafoetida.' },
+                    { name: 'Bombay Potatoes', price: 5, desc: 'Crispy potatoes tossed with mustard seeds, turmeric and fresh coriander', tags: ['veg', 'gf'], image: 'https://i.imgur.com/dIFv5iR.jpg', fullDesc: 'Par-boiled potatoes are pan-fried until crisp, then tossed with black mustard seeds, turmeric, cumin, green chilli and finished with fresh coriander.' },
+                    { name: 'Raita', price: 3, desc: 'Cool yoghurt with cucumber, mint and a pinch of roasted cumin', tags: ['veg', 'gf'], image: 'https://i.imgur.com/BUR9e6b.jpg', fullDesc: 'Thick, creamy yoghurt whisked with grated cucumber, chopped mint, a pinch of roasted cumin and black salt.' }
                 ]
             },
             desserts: {
-                title: 'Desserts', subtitle: 'A Sweet Finale',
+                title: 'Desserts',
+                subtitle: 'A Sweet Finale',
                 items: [
-                    { name: 'Gulab Jamun', price: 8, desc: 'Warm milk dumplings soaked in rose and cardamom syrup.', tags: ['veg'], image: 'https://i.imgur.com/pJCQgN5.jpg', fullDesc: 'Soft, pillowy dumplings made from khoya and flour, deep-fried until golden, then soaked in a warm syrup perfumed with rose water.' },
-                    { name: 'Saffron Kulfi', price: 8, desc: 'Traditional Indian ice cream infused with saffron and pistachios.', tags: ['veg', 'gf'], image: 'https://i.imgur.com/X18EtSe.jpg', fullDesc: 'Denser and richer than Western ice cream, our kulfi is made by slowly reducing milk with saffron strands, sugar and cardamom.' },
-                    { name: 'Chocolate Fondant', price: 10, desc: 'Rich dark chocolate cake with a molten centre and chai-spiced ice cream.', tags: ['chef'], image: 'https://i.imgur.com/HeOFCsX.jpg', fullDesc: 'A fusion dessert. A warm, rich dark chocolate fondant with a molten centre, served alongside chai-spiced ice cream.' }
+                    { name: 'Gulab Jamun', price: 8, desc: 'Warm milk dumplings soaked in rose and cardamom syrup, served with pistachio crumble', tags: ['veg'], image: 'https://i.imgur.com/pJCQgN5.jpg', fullDesc: 'Soft, pillowy dumplings made from khoya (reduced milk) and flour, deep-fried until golden, then soaked in a warm syrup perfumed with rose water and cardamom.' },
+                    { name: 'Saffron Kulfi', price: 8, desc: 'Traditional Indian ice cream infused with saffron, pistachios and rose petals', tags: ['veg', 'gf'], image: 'https://i.imgur.com/X18EtSe.jpg', fullDesc: 'Denser and richer than Western ice cream, our kulfi is made by slowly reducing milk with saffron strands, sugar and cardamom until thick and caramelised.' },
+                    { name: 'Chocolate Fondant', price: 10, desc: 'Rich dark chocolate cake with a molten centre, served with chai-spiced ice cream', tags: ['chef'], image: 'https://i.imgur.com/HeOFCsX.jpg', fullDesc: 'A fusion dessert. A warm, rich dark chocolate fondant with a molten centre, served alongside chai-spiced ice cream.' },
+                    { name: 'Mango Phirni', price: 8, desc: 'Creamy ground rice pudding with Alphonso mango, cardamom and toasted almonds', tags: ['veg', 'gf'], image: 'https://i.imgur.com/JvfkRY3.jpg', fullDesc: 'A traditional North Indian dessert. Ground rice is slowly cooked with milk, sugar and cardamom until thick and creamy, then chilled and topped with Alphonso mango purée.' }
                 ]
             }
         };
 
         // ============ Render Menu List ============
         const menuContainer = document.getElementById('menuContainer');
+        
         const listCategories = ['mains', 'biryani', 'breads', 'sides', 'desserts'];
         
         listCategories.forEach(categoryKey => {
@@ -910,13 +1866,17 @@
                 <div class="section-header">
                     <h2>${category.title}</h2>
                     <p class="subtitle">${category.subtitle}</p>
-                    <div class="section-divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+                    <div class="section-divider">
+                        <span class="line"></span>
+                        <span class="dot"></span>
+                        <span class="line"></span>
+                    </div>
                 </div>
                 <div class="menu-items">
                     ${category.items.map((item, idx) => `
                         <div class="menu-item" data-category="${categoryKey}" data-index="${idx}">
                             <div class="item-image-wrap">
-                                <img class="item-image" src="${item.image}" alt="${item.name}" loading="lazy">
+                                <img class="item-image" src="${item.image}" alt="${item.name}">
                             </div>
                             <div class="item-content">
                                 <div class="menu-item-header">
@@ -941,6 +1901,15 @@
         }
 
         // ============ Scroll Animations ============
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        mobileToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
         const categoryBtns = document.querySelectorAll('.category-btn');
         categoryBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -959,7 +1928,9 @@
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
                     const items = entry.target.querySelectorAll('.menu-item');
-                    items.forEach((item, i) => setTimeout(() => item.classList.add('visible'), i * 60));
+                    items.forEach((item, i) => {
+                        setTimeout(() => item.classList.add('visible'), i * 80);
+                    });
                 }
             });
         }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
@@ -969,7 +1940,9 @@
         const scrollObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    categoryBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.target === entry.target.id));
+                    categoryBtns.forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.target === entry.target.id);
+                    });
                 }
             });
         }, { threshold: 0.3, rootMargin: '-100px 0px -50% 0px' });
@@ -978,6 +1951,7 @@
 
         // ============ Modal & Cart Functionality ============
         const modalOverlay = document.getElementById('modalOverlay');
+        const modal = document.getElementById('modal');
         const modalClose = document.getElementById('modalClose');
         const modalImage = document.getElementById('modalImage');
         const modalCategory = document.getElementById('modalCategory');
@@ -991,14 +1965,14 @@
         const addToOrderBtn = document.getElementById('addToOrder');
         const toast = document.getElementById('toast');
         const toastText = document.getElementById('toastText');
+        const cartBtn = document.getElementById('cartBtn');
         const cartDrawer = document.getElementById('cartDrawer');
         const cartOverlay = document.getElementById('cartOverlay');
         const cartClose = document.getElementById('cartClose');
         const cartItemsEl = document.getElementById('cartItems');
+        const cartCountEl = document.getElementById('cartCount');
         const cartTotalEl = document.getElementById('cartTotal');
         const checkoutBtn = document.getElementById('checkoutBtn');
-        const desktopCartBtn = document.getElementById('desktopCartBtn');
-        const mobileCartBtn = document.getElementById('mobileCartBtn');
 
         let currentItem = null;
         let currentQty = 1;
@@ -1035,19 +2009,40 @@
         }
 
         modalClose.addEventListener('click', closeModal);
-        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeCart(); } });
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeCart();
+            }
+        });
 
-        qtyMinus.addEventListener('click', () => { if (currentQty > 1) { currentQty--; qtyDisplay.textContent = currentQty; } });
-        qtyPlus.addEventListener('click', () => { if (currentQty < 20) { currentQty++; qtyDisplay.textContent = currentQty; } });
+        qtyMinus.addEventListener('click', () => {
+            if (currentQty > 1) {
+                currentQty--;
+                qtyDisplay.textContent = currentQty;
+            }
+        });
+
+        qtyPlus.addEventListener('click', () => {
+            if (currentQty < 20) {
+                currentQty++;
+                qtyDisplay.textContent = currentQty;
+            }
+        });
 
         addToOrderBtn.addEventListener('click', () => {
             if (!currentItem) return;
             const existing = cart.find(c => c.name === currentItem.name);
-            if (existing) { existing.qty += currentQty; } 
-            else { cart.push({ ...currentItem, qty: currentQty }); }
+            if (existing) {
+                existing.qty += currentQty;
+            } else {
+                cart.push({ ...currentItem, qty: currentQty });
+            }
             updateCart();
-            showToast(`<strong>${currentItem.name}</strong> × ${currentQty} added`);
+            showToast(`<strong>${currentItem.name}</strong> × ${currentQty} added to your order`);
             closeModal();
         });
 
@@ -1055,25 +2050,20 @@
             toastText.innerHTML = html;
             toast.classList.add('visible');
             clearTimeout(showToast.timer);
-            showToast.timer = setTimeout(() => toast.classList.remove('visible'), 2500);
+            showToast.timer = setTimeout(() => toast.classList.remove('visible'), 2800);
         }
 
         function updateCart() {
             const totalItems = cart.reduce((sum, c) => sum + c.qty, 0);
-            const countStr = totalItems.toString();
-            
-            // Update all cart count badges (desktop and mobile)
-            document.querySelectorAll('.cart-count, .cart-badge').forEach(el => {
-                el.textContent = countStr;
-                el.classList.toggle('visible', totalItems > 0);
-            });
+            cartCountEl.textContent = totalItems;
+            cartCountEl.classList.toggle('visible', totalItems > 0);
 
             if (cart.length === 0) {
                 cartItemsEl.innerHTML = '<div class="cart-empty">Your order is empty.<br>Select dishes from the menu to begin.</div>';
             } else {
-                cartItemsEl.innerHTML = cart.map((c) => `
+                cartItemsEl.innerHTML = cart.map((c, i) => `
                     <div class="cart-item">
-                        <img class="cart-item-img" src="${c.image}" alt="${c.name}" loading="lazy">
+                        <img class="cart-item-img" src="${c.image}" alt="${c.name}">
                         <div class="cart-item-info">
                             <h4>${c.name}</h4>
                             <p>Quantity: ${c.qty}</p>
@@ -1087,9 +2077,7 @@
             cartTotalEl.textContent = `£${total.toFixed(2)}`;
         }
 
-        [desktopCartBtn, mobileCartBtn].forEach(btn => {
-            if(btn) btn.addEventListener('click', openCart);
-        });
+        cartBtn.addEventListener('click', openCart);
         cartClose.addEventListener('click', closeCart);
         cartOverlay.addEventListener('click', closeCart);
 
@@ -1111,7 +2099,7 @@
                 return;
             }
             const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-            showToast(`<strong>Order confirmed!</strong> Total: £${total.toFixed(2)}`);
+            showToast(`<strong>Order confirmed!</strong> Total: £${total.toFixed(2)}. Thank you!`);
             cart = [];
             updateCart();
             closeCart();
